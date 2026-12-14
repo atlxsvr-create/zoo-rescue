@@ -541,9 +541,28 @@
   #scene.crowd .wild.walking .herd span.gem-rainbow{animation:rainbow 1.6s linear infinite}
   #scene.crowd .wild .spk{animation:none;text-shadow:none}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  /* 🔑 Admin code list */
+  .adminList{max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0;text-align:left}
+  .adminRow{background:#F8FAFC;border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:150px 1fr;gap:2px 12px;font-size:16px}
+  .adminRow b{font-family:monospace;font-size:18px;color:#166534;grid-row:span 2;align-self:center;word-break:break-all}
+  .adminRow small{color:#64748B}
+  @media (max-width:640px){.adminRow{grid-template-columns:1fr}.adminRow b{grid-row:auto}}
   /* 📍 Current-location button in the Index, and the glow on the animals of the place you're in */
-  button.pill.locBtn{border:none;font-family:inherit;cursor:pointer;background:#FEF3C7;color:#92400E}
-  button.pill.locBtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shade,#1C4532)}
+  .toTop{position:fixed;right:18px;bottom:24px;z-index:5;border:none;cursor:pointer;font-family:inherit;font-size:30px;
+    width:84px;padding:10px 6px;border-radius:20px;background:#FEF3C7;color:#92400E;box-shadow:0 5px 0 #0004;
+    display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1;opacity:0;pointer-events:none;transform:translateY(20px);transition:.25s}
+  .toTop span{font-size:13px;font-weight:800;text-align:center}
+  .toTop.show{opacity:1;pointer-events:auto;transform:none}
+  .toTop:active{transform:translateY(4px);box-shadow:0 1px 0 #0004}
+  @media (max-width:640px){.toTop{right:10px;bottom:14px;width:70px;font-size:24px}}
+  .areaTabs{display:flex;flex-wrap:wrap;gap:10px;width:100%;margin-bottom:6px}
+  .areaTabs button{border:none;font-family:inherit;cursor:pointer;border-radius:16px;padding:10px 18px;font-size:20px;font-weight:800;
+    display:flex;flex-direction:column;align-items:center;line-height:1.15;box-shadow:0 4px 0 #0003;background:#fff;color:#334155}
+  .areaTabs button small{font-size:13px;font-weight:600;opacity:.75}
+  .areaTabs button:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+  .areaTabs .locBtn{background:#FEF3C7;color:#92400E}
+  .areaTabs .areaTab.on{background:var(--hd1,#2F855A);color:#fff}
+  @media (max-width:640px){.areaTabs button{font-size:16px;padding:8px 12px;flex:1 1 40%}}
   .icard{scroll-margin:90px}
   .icard.hereNow{animation:hereGlow 1s ease-in-out 3}
   @keyframes hereGlow{50%{box-shadow:0 0 0 5px #FACC15,0 0 18px 6px #FDE047}}
@@ -562,6 +581,30 @@
   @keyframes cosmic{50%{filter:drop-shadow(0 0 7px #F0ABFC) drop-shadow(0 0 16px #6366F1)}}
   body.calm .aura-stormy,body.calm .aura-cosmic{animation:none}
   .icard.unknown .exw,.mysteryHerd .exw,.silh .exw{filter:none}
+  /* 🎩 hats, 💭 moods, 🎨 effects and 🌠 trails */
+  .exw{position:relative}
+  .exHat,.exMood{position:absolute;font-style:normal;pointer-events:none;line-height:1}
+  .exHat{top:-.32em;left:.12em;font-size:.48em;transform:rotate(-14deg)}
+  .exMood{top:-.42em;right:-.18em;font-size:.4em;animation:moodBob 1.6s ease-in-out infinite}
+  @keyframes moodBob{50%{transform:translateY(-.15em)}}
+  .fxw{display:inline-block;font-style:normal}
+  .fx-statue{filter:grayscale(1) brightness(1.08) contrast(.95)}
+  .fx-neon{filter:saturate(2.4) contrast(1.2) drop-shadow(0 0 3px #F0F) drop-shadow(0 0 6px #0FF)}
+  .fx-ghost{opacity:.5;animation:ghostFloat 2.2s ease-in-out infinite}
+  @keyframes ghostFloat{50%{transform:translateY(-.12em);opacity:.3}}
+  .fx-shadow{filter:brightness(.28) saturate(.6) drop-shadow(0 0 4px #A78BFA)}
+  .fx-glitch{animation:glitch .45s steps(2) infinite}
+  @keyframes glitch{0%{transform:translate(0);filter:none}50%{transform:translate(-2px,1px);filter:hue-rotate(110deg) saturate(2)}100%{transform:translate(2px,-1px);filter:hue-rotate(-60deg)}}
+  .fx-holo{animation:holo 3s linear infinite}
+  @keyframes holo{from{filter:hue-rotate(0) saturate(1.6) brightness(1.1)}to{filter:hue-rotate(360deg) saturate(1.6) brightness(1.1)}}
+  .trail::after{content:'';position:absolute;left:62%;top:48%;width:1.4em;height:.3em;border-radius:1em;z-index:-1;opacity:.85;pointer-events:none}
+  .trail-glitter::after{background:radial-gradient(circle,#FDE68A 2px,transparent 3px) 0 0/.3em .3em,linear-gradient(90deg,#FBBF24aa,transparent)}
+  .trail-bubbles::after{background:radial-gradient(circle,#BAE6FD 35%,#38BDF8 45%,transparent 55%) 0 0/.3em .3em;opacity:.9}
+  .trail-leaves::after{background:linear-gradient(90deg,#22C55E,#86EFAC88,transparent)}
+  .trail-flames::after{background:linear-gradient(90deg,#FDE047,#F97316,#EF444488,transparent)}
+  .trail-rainbowtrail::after{background:linear-gradient(180deg,#EF4444,#F59E0B,#FDE047,#22C55E,#3B82F6,#A855F7);mask:linear-gradient(90deg,#000,transparent);-webkit-mask:linear-gradient(90deg,#000,transparent)}
+  .trail-comet::after{width:1.9em;background:linear-gradient(90deg,#fff,#93C5FD,#1D4ED855,transparent);box-shadow:0 0 8px #60A5FA}
+  body.calm .fx-glitch,body.calm .fx-holo,body.calm .fx-ghost,body.calm .exMood{animation:none}
   /* ================= 📱 PHONES – kept at the END of the styles so it wins over everything above it (screens narrower than 640px) =================
      Before this, the menu couldn't wrap, so the page was wider than the phone and slid sideways.
      Now the menu wraps onto 2 rows and everything shrinks a bit so it all fits. */
@@ -679,7 +722,10 @@
       <span id="gemInfo"></span><br>
       <b>🪙 Coins:</b> your animals earn pretend game coins every second (25% faster than XP). There's no real money anywhere in this game!<br>
       <b>📏 Sizes</b> (×XP and ×🪙): 🤏 Tiny ×1.5 · 💪 Big ×2 · 🗿 Giant ×4 · 🏔️ Colossal ×10<br>
-      <b>🔥 Auras</b> (×XP and ×🪙, just for fun): 🔥 Blazing ×3 · ❄️ Frosty ×3 · ⚡ Stormy ×5 · 🌌 Cosmic ×12 – sizes and auras stack with everything else!<br>
+      <b>🔥 Auras</b> (×XP and ×🪙, just for fun): 🔥 Blazing ×3 · ❄️ Frosty ×3 · ⚡ Stormy ×5 · 🌌 Cosmic ×12<br>
+      <b>🎩 Hats</b>: 🧢 ×1.5 · 🎀 ×2 · 👒 ×2 · 🎓 ×3 · ⛑️ ×4 · 🎩 ×5 · 👑 ×10 &nbsp; <b>🎨 Effects</b>: Statue ×2 · Neon ×3 · Ghostly ×4 · Shadow ×5 · Glitchy ×7 · Holographic ×10<br>
+      <b>💭 Moods</b>: 💤 ×1.5 · 🎵 ×2 · 💕 ×2.5 · 💡 ×3 · 🌟 ×5 &nbsp; <b>🌠 Trails</b>: Glitter ×2 · Bubble ×2 · Leaf ×2.5 · Flame ×3 · Rainbow ×5 · Comet ×8<br>
+      An animal can have one of each, and they ALL stack with mutations, gems and shine. Choose them with the 🦓 ANIMALS code!<br>
       <b>🧠 Catch quiz:</b> answer one question after each catch – get it right and those animals earn <b>×2</b> forever!<br>
       <b>🔁 Rebirth:</b> when your luck is maxed you can rebirth – you lose your 🪙 coins but keep everything else, and your luck cap goes up by 10!<br>
       <b>🍀 Luck upgrades</b> (top bar): spend 🪙 coins to make 🔮 Secret and 🟡 Legendary animals more likely (+0.3× each level, so ×4 at level 10 and ×7 at level 20) and 🟣 Epic animals too (+0.15× each level). Rebirth to go past level 10!<br>
@@ -715,6 +761,8 @@
       🌳 <b>Protecting habitats</b> – the best way to save a species is to protect the wild places it lives in.
     </details>
     <div id="indexBody"></div>
+    <!-- ⬆️ Floating "Return to top" button at the side – appears once you've scrolled down the Index -->
+    <button id="toTop" class="toTop" title="Back to the start of the Index">⬆️<span>Return to top</span></button>
   </section>
 
   <!-- Quiz: learn about the animals you've discovered -->
@@ -1727,21 +1775,62 @@ const EXTRA = {
   frosty:  {kind:'aura', name:'Frosty',   icon:'❄️', chance:.02,  mult:3,   color:'#0284C7'},
   stormy:  {kind:'aura', name:'Stormy',   icon:'⚡', chance:.01,  mult:5,   color:'#CA8A04'},
   cosmic:  {kind:'aura', name:'Cosmic',   icon:'🌌', chance:.003, mult:12,  color:'#7C3AED'},
+  // 🎩 HATS – sit on the animal's head (just for fun!)
+  cap:      {kind:'hat', name:'Cap',            word:'Cool-cap',      icon:'🧢', chance:.02,   mult:1.5, color:'#2563EB'},
+  bow:      {kind:'hat', name:'Bow',            word:'Bow-wearing',   icon:'🎀', chance:.015,  mult:2,   color:'#EC4899'},
+  sunhat:   {kind:'hat', name:'Sun hat',        word:'Sun-hat',       icon:'👒', chance:.015,  mult:2,   color:'#F59E0B'},
+  gradcap:  {kind:'hat', name:'Graduate cap',   word:'Graduate',      icon:'🎓', chance:.008,  mult:3,   color:'#334155'},
+  helmet:   {kind:'hat', name:'Rescue helmet',  word:'Rescue-helmet', icon:'⛑️', chance:.005,  mult:4,   color:'#DC2626'},
+  tophat:   {kind:'hat', name:'Top hat',        word:'Top-hat',       icon:'🎩', chance:.004,  mult:5,   color:'#111827'},
+  crown:    {kind:'hat', name:'Crown',          word:'Crowned',       icon:'👑', chance:.0015, mult:10,  color:'#CA8A04'},
+  // 🎨 EFFECTS – change how the animal looks
+  statue:   {kind:'effect', name:'Statue',      icon:'🪨', chance:.015,  mult:2,   color:'#64748B'},
+  neon:     {kind:'effect', name:'Neon',        icon:'✴️', chance:.012,  mult:3,   color:'#D946EF'},
+  ghost:    {kind:'effect', name:'Ghostly',     icon:'👻', chance:.008,  mult:4,   color:'#94A3B8'},
+  shadow:   {kind:'effect', name:'Shadow',      icon:'🌑', chance:.006,  mult:5,   color:'#1E1B4B'},
+  glitch:   {kind:'effect', name:'Glitchy',     icon:'📺', chance:.004,  mult:7,   color:'#0D9488'},
+  holo:     {kind:'effect', name:'Holographic', icon:'💿', chance:.002,  mult:10,  color:'#8B5CF6'},
+  // 💭 MOODS – a little bubble floating by the animal
+  sleepy:   {kind:'mood', name:'Sleepy',     icon:'💤', chance:.02,  mult:1.5, color:'#6366F1'},
+  singing:  {kind:'mood', name:'Singing',    icon:'🎵', chance:.015, mult:2,   color:'#0EA5E9'},
+  loved:    {kind:'mood', name:'Loved-up',   icon:'💕', chance:.01,  mult:2.5, color:'#F43F5E'},
+  clever:   {kind:'mood', name:'Clever',     icon:'💡', chance:.006, mult:3,   color:'#EAB308'},
+  starstruck:{kind:'mood', name:'Starstruck', icon:'🌟', chance:.003, mult:5,   color:'#F59E0B'},
+  // 🌠 TRAILS – a streak left behind as the animal moves
+  glitter:  {kind:'trail', name:'Glitter trail',  word:'Glitter-trail', icon:'🎇', chance:.015,  mult:2,   color:'#FBBF24'},
+  bubbles:  {kind:'trail', name:'Bubble trail',   word:'Bubble-trail',  icon:'🔵', chance:.012,  mult:2,   color:'#38BDF8'},
+  leaves:   {kind:'trail', name:'Leaf trail',     word:'Leaf-trail',    icon:'🍃', chance:.01,   mult:2.5, color:'#22C55E'},
+  flames:   {kind:'trail', name:'Flame trail',    word:'Flame-trail',   icon:'🔥', chance:.006,  mult:3,   color:'#EF4444'},
+  rainbowtrail:{kind:'trail', name:'Rainbow trail', word:'Rainbow-trail', icon:'🎨', chance:.003, mult:5,   color:'#A855F7'},
+  comet:    {kind:'trail', name:'Comet trail',    word:'Comet',         icon:'☄️', chance:.001,  mult:8,   color:'#1D4ED8'},
 };
+// Every kind of extra, in the order they're shown and named ("Giant Cosmic Crowned Neon Sleepy Comet … lion")
+const EX_KINDS = [{k:'size', label:'📏 Size'}, {k:'aura', label:'🔥 Aura'}, {k:'hat', label:'🎩 Hat'},
+                  {k:'effect', label:'🎨 Effect'}, {k:'mood', label:'💭 Mood'}, {k:'trail', label:'🌠 Trail'}];
+const EX_KEYS = kind => Object.keys(EXTRA).filter(k => EXTRA[k].kind === kind);
+// The chooser rows (used by the 🦓 ANIMALS stampede and by ✨ spawning from the Index)
+const exRowsHTML = () => EX_KINDS.map(({k, label}) => `<div class="pickRow" data-k="${k}"><b>${label}:</b>
+  <button class="chip on" data-v="random">🎲 Random</button><button class="chip" data-v="none">None</button>
+  ${EX_KEYS(k).map(x => `<button class="chip" data-v="${x}">${EXTRA[x].icon} ${EXTRA[x].name} ×${EXTRA[x].mult}</button>`).join('')}</div>`).join('');
+const exPickStart = () => Object.fromEntries(EX_KINDS.map(({k}) => [k, 'random']));
+// Turn the picks into extras: 🎲 Random keeps what luck rolled, None = nothing, otherwise the one you chose
+const exFromPick = (pick, rolledEx) => EX_KINDS.flatMap(({k}) => pick[k] === 'random' ? rolledEx.filter(x => EXTRA[x].kind === k) : EXTRA[pick[k]] ? [pick[k]] : []);
 const SIZE_KEYS = Object.keys(EXTRA).filter(k => EXTRA[k].kind === 'size'), AURA_KEYS = Object.keys(EXTRA).filter(k => EXTRA[k].kind === 'aura');
 const exList = g => g ? String(g).split('+').filter(k => EXTRA[k]) : [];          // just the sizes / auras in a stack
 const exMult = g => exList(g).reduce((t,k) => t * EXTRA[k].mult, 1);              // ⚡ XP and 🪙 coins
-const rollExtras = () => [rollFrom(SIZE_KEYS, EXTRA, luck()), rollFrom(AURA_KEYS, EXTRA, luck())].filter(Boolean);
+const rollExtras = () => EX_KINDS.map(({k}) => rollFrom(EX_KEYS(k), EXTRA, luck())).filter(Boolean);   // one roll for each kind
 // How a size / aura is drawn: an inner wrapper that grows or shrinks the animal, and glows in the aura's colour
 const exWrap = g => { const l = exList(g); if(!l.length) return null;
-  const sz = l.find(k => EXTRA[k].kind === 'size'), au = l.find(k => EXTRA[k].kind === 'aura');
-  return {s: sz ? EXTRA[sz].scale : 1, cls: au ? 'aura aura-' + au : ''}; };
+  const of = kind => l.find(k => EXTRA[k].kind === kind);
+  const sz = of('size'), au = of('aura'), tr = of('trail');
+  return {s: sz ? EXTRA[sz].scale : 1, cls: (au ? 'aura aura-' + au : '') + (tr ? ' trail trail-' + tr : ''), fx: of('effect'), hat: of('hat'), mood: of('mood')}; };
 /* 🥞 STACKS: an animal's "gem" is really a STACK of extras joined with "+", e.g. "gold+diamond+rainbow+shiny".
    Old saves with just "gold" are simply a stack of one – so nothing breaks! */
 const gemList = g => g ? String(g).split('+').filter(k => GEMS[k]) : [];          // just the gems in a stack
 const finList = g => g ? String(g).split('+').filter(k => FINISH[k]) : [];        // just Shiny / Sparkling
 const bestGem = g => gemList(g).sort((x,y) => GEMS[y].mult - GEMS[x].mult)[0] || null;   // the one that sets the look
-const makeStack = (gems, fins, ex = []) => [...new Set(ex)].sort((x,y) => (EXTRA[x].kind === 'size' ? 0 : 1) - (EXTRA[y].kind === 'size' ? 0 : 1))
+const exOrder = k => EX_KINDS.findIndex(o => o.k === EXTRA[k].kind);
+const makeStack = (gems, fins, ex = []) => [...new Set(ex)].sort((x,y) => exOrder(x) - exOrder(y))
   .concat([...new Set(gems)].sort((x,y) => GEMS[x].mult - GEMS[y].mult), [...new Set(fins)]).join('+') || null;
 const finMult = g => finList(g).reduce((t,k) => t * FINISH[k].mult, 1);           // 🪙 coins only
 const GEM_FACT = "Gem animals aren't real – no animal can be made of gold or diamond! They're a just-for-fun treasure find, and they earn LOTS of XP.";
@@ -1755,7 +1844,29 @@ function rollFrom(keys, table, boost=1){                     // most of the time
   for(const k of keys){ acc += table[k].chance * boost; if(r < acc) return k; }
   return null;
 }
-const rollMutation = sp => rollFrom(mutsFor(sp), MUTATIONS, luck());   // 🍀 3× during a Lucky Minute
+/* 🧬 STACKED MUTATIONS: an animal's "mut" can now hold several natural mutations joined with "+",
+   e.g. "albino+xanthic". Old saves with just "albino" are a stack of one, so nothing breaks.
+   Real science: an animal can't be albino (NO dark pigment) AND melanistic (EXTRA dark pigment) at the same time,
+   and leucism (pale all over) can't mix with melanism either – so those pairs never stack. */
+const MUT_CLASH = {melanistic:['albino', 'leucistic'], albino:['melanistic'], leucistic:['melanistic']};
+const mutClash = (a, b) => (MUT_CLASH[a] || []).includes(b);
+const mutList = m => m ? String(m).split('+').filter(k => MUTATIONS[k]) : [];
+const mutMult = m => mutList(m).reduce((t,k) => t * MUTATIONS[k].mult, 1);
+const topMut = m => mutList(m).sort((x,y) => MUTATIONS[y].mult - MUTATIONS[x].mult)[0] || null;   // the strongest one sets the glow colour
+// Build a tidy stack: no repeats, no impossible pairs (the LATER one wins), weakest first
+function makeMutStack(list){
+  const out = [];
+  for(const k of list){ if(!MUTATIONS[k] || out.includes(k)) continue; for(let i = out.length - 1; i >= 0; i--) if(mutClash(k, out[i])) out.splice(i, 1); out.push(k); }
+  return out.sort((x,y) => MUTATIONS[x].mult - MUTATIONS[y].mult).join('+') || null;
+}
+// Roll a mutation… then a small chance (5% × luck) of each OTHER possible mutation stacking on top
+function rollMutation(sp){
+  const first = rollFrom(mutsFor(sp), MUTATIONS, luck());   // 🍀 3× during a Lucky Minute
+  if(!first) return null;
+  const list = [first];
+  for(const k of mutsFor(sp)) if(k !== first && !list.some(x => mutClash(k, x)) && Math.random() < .05 * luck()) list.push(k);
+  return makeMutStack(list);
+}
 // Roll the extras: maybe a gem… then a small chance of MORE gems stacking on top… then Shiny / Sparkling
 function rollGem(){
   const gems = [], first = rollFrom(GEM_KEYS, GEMS, luck());
@@ -1771,7 +1882,7 @@ function rollGem(){
   return makeStack(gems, fins, rollExtras());
 }
 // XP multiplier: the mutation × EVERY gem in the stack (Shiny/Sparkling give coins instead)
-const traitMult = (m, g) => (m ? MUTATIONS[m].mult : 1) * gemList(g).reduce((t,k) => t * GEMS[k].mult, 1) * exMult(g);   // × sizes & auras
+const traitMult = (m, g) => mutMult(m) * gemList(g).reduce((t,k) => t * GEMS[k].mult, 1) * exMult(g);   // × sizes & auras
 // One animal's total multiplier: mutation × gem × (2 if you got its catch-quiz question right)
 const indMult = x => traitMult(x.m, x.g) * (x.x2 ? 2 : 1);
 const xpFor = (base, sp, m=null, g=null) => Math.round(base * RARITY[A[sp].rarity].mult * traitMult(m, g));
@@ -1913,7 +2024,7 @@ const shuffle = arr => { arr = arr.slice(); for(let i=arr.length-1;i>0;i--){ con
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const aOrAn = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
 // e.g. "a melanistic leopard", "3 gold albino zebras" – always the REAL mutation name
-const traitWords = (m, g) => [...exList(g).map(k => EXTRA[k].name), ...finList(g).map(k => FINISH[k].name), ...gemList(g).map(k => GEMS[k].name), m && MUTATIONS[m].name].filter(Boolean).join(' ');
+const traitWords = (m, g) => [...exList(g).map(k => EXTRA[k].word || EXTRA[k].name), ...finList(g).map(k => FINISH[k].name), ...gemList(g).map(k => GEMS[k].name), ...mutList(m).map(k => MUTATIONS[k].name)].filter(Boolean).join(' ');
 const countName = (sp, n, m=null, g=null) => {
   const adj = traitWords(m, g).toLowerCase(), pre = adj ? adj + ' ' : '';
   return n === 1 ? `${aOrAn(adj || A[sp].name)} ${pre}${A[sp].name.toLowerCase()}` : `${n} ${pre}${A[sp].plural.toLowerCase()}`;
@@ -1922,11 +2033,14 @@ const countName = (sp, n, m=null, g=null) => {
 function traitAttrs(m, g){
   const fin = finList(g).map(k => 'fin-' + k).join(' '), top = bestGem(g), more = gemList(g).length > 1 ? ' multiGem' : '';
   if(top) return {cls:`gem gem-${top}${more} ${fin}`, style:''};                  // the most valuable gem sets the colour
-  if(m) return {cls:fin, style:`filter:${MUTATIONS[m].filter} drop-shadow(0 0 6px ${MUTATIONS[m].color})`};
+  if(mutList(m).length) return {cls:fin, style:`filter:${mutList(m).map(k => MUTATIONS[k].filter).join(' ')} drop-shadow(0 0 6px ${MUTATIONS[topMut(m)].color})`};   // stacked mutations mix their colour filters
   return {cls:fin, style:''};
 }
 const animalSpan = (e, m, g, cls='', style='') => { const t = traitAttrs(m, g), x = exWrap(g);
-  return `<span class="${cls} ${t.cls}" style="${style};${t.style}">${x ? `<em class="exw ${x.cls}" style="--s:${x.s}">${pic(e)}</em>` : pic(e)}</span>`; };
+  if(!x) return `<span class="${cls} ${t.cls}" style="${style};${t.style}">${pic(e)}</span>`;
+  const body = (x.fx ? `<em class="fxw fx-${x.fx}">${pic(e)}</em>` : pic(e))
+             + (x.hat ? `<i class="exHat">${EXTRA[x.hat].icon}</i>` : '') + (x.mood ? `<i class="exMood">${EXTRA[x.mood].icon}</i>` : '');
+  return `<span class="${cls} ${t.cls}" style="${style};${t.style}"><em class="exw ${x.cls}" style="--s:${x.s}">${body}</em></span>`; };
 
 /* =====================================================================
    🎨 CLAUDE ART KIT – every animal drawn by code, in a "chubby cute" style.
@@ -2408,7 +2522,7 @@ const pic = x => {
 const sbadge = sp => A[sp] && A[sp].badge ? `<span class="sbadge" title="Species badge">${A[sp].badge}</span>` : '';
 const needsFlip = (e, dir) => dir > 0;          // most emojis face left, so flip the ones walking right
 // Coloured labels like "🧬 Albino ×4" and "💎 Gold ×5"
-const traitBadges = (m, g, big='') => (m ? `<span class="rbadge ${big}" style="background:${MUTATIONS[m].color}">🧬 ${MUTATIONS[m].icon} ${MUTATIONS[m].name} ×${MUTATIONS[m].mult}</span> ` : '')
+const traitBadges = (m, g, big='') => mutList(m).map(k => `<span class="rbadge ${big}" style="background:${MUTATIONS[k].color}">🧬 ${MUTATIONS[k].icon} ${MUTATIONS[k].name} ×${MUTATIONS[k].mult}</span> `).join('')
                                     + gemList(g).map(k => `<span class="rbadge ${big} gemBadge" style="background:${GEMS[k].color}">💎 ${GEMS[k].icon} ${GEMS[k].name} ×${GEMS[k].mult}</span>`).join(' ')
                                     + finList(g).map(k => ` <span class="rbadge ${big} finBadge" style="background:${FINISH[k].color}">${FINISH[k].icon} ${FINISH[k].name} ×${FINISH[k].mult} 🪙</span>`).join('')
                                     + exList(g).map(k => ` <span class="rbadge ${big}" style="background:${EXTRA[k].color}">${EXTRA[k].icon} ${EXTRA[k].name} ×${EXTRA[k].mult}</span>`).join('');
@@ -2425,7 +2539,7 @@ function judge(val, lo, hi, more, less){
   return {s:100, ok:true, msg:'Just right! ✅'};
 }
 // Extra % of trees the mutated animals in a home need (e.g. albinos need shade)
-const extraShade = (ind=[]) => Math.max(0, ...ind.map(x => (x.m && MUTATIONS[x.m].effect || {}).trees || 0));
+const extraShade = (ind=[]) => Math.max(0, ...ind.flatMap(x => mutList(x.m).map(k => (MUTATIONS[k].effect || {}).trees || 0)));
 function happiness(sp, n, v, ind=v.ind || []){
   const a = A[sp], need = spaceNeeded(sp, n), shade = extraShade(ind);
   const tLo = Math.min(100, a.trees[0] + shade), tHi = Math.max(tLo, a.trees[1] + shade);
@@ -2887,10 +3001,10 @@ function spawnGroup(forceSp, force = {}){                       // forceSp = a s
   // Tags sit OUTSIDE the flipped part so their text never shows backwards
   const known = S.netted[sp];                                 // have you netted this species before?
   const tags = `<div class="rtag nameTag" style="background:${RT.color}">${a.badge ? a.badge + ' ' : ''}${known ? a.name : '???'}${a.rarity !== 'common' ? ` · ${RT.icon} ${RT.name}` : ''}</div>`
-             + (mut ? `<div class="rtag" style="background:${MUTATIONS[mut].color}">🧬 ${MUTATIONS[mut].name} ×${MUTATIONS[mut].mult}</div>` : '')
+             + (mut ? `<div class="rtag" style="background:${MUTATIONS[topMut(mut)].color}">🧬 ${mutList(mut).map(k => MUTATIONS[k].name).join(' ')} ×${big(mutMult(mut))}</div>` : '')
              + gemList(gem).map(k => `<div class="rtag gemBadge" style="background:${GEMS[k].color}">💎 ${GEMS[k].name} ×${GEMS[k].mult}</div>`).join('')
              + finList(gem).map(k => `<div class="rtag" style="background:${FINISH[k].color}">${FINISH[k].icon} ${FINISH[k].name} ×${FINISH[k].mult} 🪙</div>`).join('')
-             + exList(gem).map(k => `<div class="rtag" style="background:${EXTRA[k].color}">${EXTRA[k].icon} ${EXTRA[k].name} ×${EXTRA[k].mult}</div>`).join('');
+             + (exList(gem).length ? `<div class="rtag" style="background:${EXTRA[exList(gem).sort((x,y) => EXTRA[y].mult - EXTRA[x].mult)[0]].color}">${exList(gem).map(k => EXTRA[k].icon).join('')} ×${big(exMult(gem))}</div>` : '');   // all the extras in ONE tag, so it doesn't get crowded
   el.style.setProperty('--rc', RT.color);
   el.innerHTML = (tags ? `<div class="rtags">${tags}</div>` : '')
     + (known ? '' : sparkles())                                // ✦ sparkles in the rarity colour, like the Index
@@ -2915,7 +3029,7 @@ function spawnGroup(forceSp, force = {}){                       // forceSp = a s
   if(bestGem(gem)){ SFX.legend(); setTimeout(SFX.legend, 350); flash(bestGem(gem) === 'rainbow' ? 'rainbow' : GEMS[bestGem(gem)].color);
     hint(`💎 ${gemList(gem).length > 1 ? 'MEGA STACK' : 'TREASURE'}! ${Name}! (×${traitMult(mut, gem).toLocaleString()} XP${finList(gem).length ? ` · ×${finMult(gem).toFixed(2)} 🪙` : ''})`, 5000); }
   else if(finList(gem).length){ SFX.chime(); hint(`${finList(gem).map(k => FINISH[k].icon).join('')} ${Name}! (×${finMult(gem).toFixed(2)} 🪙 coins)`, 4000); }
-  else if(mut){ SFX.legend(); hint(`🧬 MUTATION! ${Name}! (×${traitMult(mut, gem).toLocaleString()} XP${exList(gem).length ? ' & 🪙' : ''})`, 4000); }
+  else if(mut){ SFX.legend(); hint(`🧬 ${mutList(mut).length > 1 ? 'MUTATION STACK' : 'MUTATION'}! ${Name}! (×${traitMult(mut, gem).toLocaleString()} XP${exList(gem).length ? ' & 🪙' : ''})`, 4000); }
   else if(exList(gem).length){ SFX.chime(); hint(`${exList(gem).map(k => EXTRA[k].icon).join('')} ${Name}! (×${exMult(gem)} XP & 🪙)`, 4000); }
   else if(a.rarity === 'secret'){ SFX.legend(); setTimeout(SFX.legend, 300); setTimeout(SFX.level, 650); flash('rainbow'); hint(`🔮 A SECRET ${a.status === 'EX' ? 'EXTINCT' : 'MYTHICAL'} ANIMAL APPEARED!!! Quick, net it! 🔮`, 6000); }
   else if(a.rarity === 'legendary'){ SFX.legend(); flash('#F59E0B'); hint(`🟡 LEGENDARY! A critically endangered ${known ? a.name.toLowerCase() : 'mystery animal'}!`, 4000); }
@@ -2949,7 +3063,7 @@ function discover(g){
       renderTop(); renderIndex(); }, 1600);
   }
   const seen = S.mutSeen[sp] = S.mutSeen[sp] || {};
-  if(g.mut && !seen[g.mut]){ seen[g.mut] = true; save(); addXP(xpFor(10, sp, g.mut), `🧬 First ${MUTATIONS[g.mut].name.toLowerCase()} ${a.name.toLowerCase()} netted!`); }
+  mutList(g.mut).forEach(k => { if(!seen[k]){ seen[k] = true; save(); addXP(xpFor(10, sp, k), `🧬 First ${MUTATIONS[k].name.toLowerCase()} ${a.name.toLowerCase()} netted!`); } });
   gemList(g.gem).forEach(k => { if(!seen[k]){ seen[k] = true; save(); addXP(xpFor(10, sp, null, k), `💎 First ${GEMS[k].name.toLowerCase()} ${a.name.toLowerCase()} netted!`); } });
   finList(g.gem).forEach(k => { if(!seen[k]){ seen[k] = true; save(); addXP(xpFor(10, sp), `${FINISH[k].icon} First ${FINISH[k].name.toLowerCase()} ${a.name.toLowerCase()} netted!`); } });
   exList(g.gem).forEach(k => { if(!seen[k]){ seen[k] = true; save(); addXP(xpFor(10, sp), `${EXTRA[k].icon} First ${EXTRA[k].name.toLowerCase()} ${a.name.toLowerCase()} netted!`); } });
@@ -3101,11 +3215,11 @@ scene.addEventListener('pointerdown', e => {
    ===================================================================== */
 function catchCard(g){
   const sp = g.sp, n = g.n, a = A[sp], free = capacity() - used(), RT = RARITY[a.rarity];
-  const M = g.mut && MUTATIONS[g.mut], G = bestGem(g.gem) && GEMS[bestGem(g.gem)], F = finList(g.gem);
+  const MS = mutList(g.mut).map(k => MUTATIONS[k]), G = bestGem(g.gem) && GEMS[bestGem(g.gem)], F = finList(g.gem);
   const perSec = baseXps(sp) * traitMult(g.mut, g.gem) * (g.x2 ? 2 : 1) * zoneWorth(sp);   // per animal, if 100% happy
   const kept = S.mutKept[sp] || {};
   const keepXP = (!S.kept[sp] ? xpFor(20, sp) : 0)
-               + (g.mut && !kept[g.mut] ? xpFor(20, sp, g.mut) : 0)
+               + mutList(g.mut).filter(k => !kept[k]).reduce((t,k) => t + xpFor(20, sp, k), 0)
                + gemList(g.gem).filter(k => !kept[k]).reduce((t,k) => t + xpFor(20, sp, null, k), 0);
   const m = showModal(`
     <div class="row" style="margin:0">
@@ -3118,7 +3232,8 @@ function catchCard(g){
     <h2>You netted ${countName(sp, n, g.mut, g.gem)}!</h2>
     ${G ? `<div class="fact gemFact">💎 <b>${gemList(g.gem).map(k => GEMS[k].name).join(' + ')}!</b> ${GEM_FACT}${gemList(g.gem).length > 1 ? ' Stacked gems multiply together!' : ''}</div>` : ''}
     ${F.length ? `<div class="fact">${F.map(k => FINISH[k].icon).join('')} <b>${F.map(k => FINISH[k].name).join(' + ')}!</b> Each one makes this animal earn <b>×1.85 🪙 coins</b>${F.length > 1 ? ' – both together is ×3.42!' : '.'} (Just for fun – not real.)</div>` : ''}
-    ${M ? `<div class="fact legend">🧬 <b>${M.name}:</b> ${M.fact}<br>🩺 <b>What it does:</b> ${M.does}</div>` : ''}
+    ${MS.map(M => `<div class="fact legend">🧬 <b>${M.name}:</b> ${M.fact}<br>🩺 <b>What it does:</b> ${M.does}</div>`).join('')}
+    ${MS.length > 1 ? `<div class="fact">🧬 <b>${MS.length} mutations stacked!</b> Their bonuses multiply: ×${big(mutMult(g.mut))}. Two different mutations together are super rare in real life too!</div>` : ''}
     <div class="fact">💡 ${a.fact}</div>
     <div class="clue">🏡 ${a.plural} need: ${a.clue}, in ${climateWord(sp)}</div>
     <div class="store">🐾 Zoo space left: <b>${free}</b> of ${capacity()} &nbsp;·&nbsp; ⚡ Each one earns up to <b>${fmtRate(perSec)} XP</b> + <b>🪙 ${fmtRate(perSec * COIN_BONUS)}</b> per sec</div>
@@ -3180,7 +3295,7 @@ function quantityCard(g){
         toast(`${a.e} Your ${(q>1 ? countName(sp,q,g.mut,g.gem).replace(/^\d+ /,'') : countName(sp,1,g.mut,g.gem).replace(/^an? /,''))} moved in!`);
         const kept = S.mutKept[sp] = S.mutKept[sp] || {};
         gemList(g.gem).forEach(k => { if(!kept[k]){ kept[k] = true; confetti(220, 4000); addXP(xpFor(20, sp, null, k), `💎 First ${GEMS[k].name.toLowerCase()} ${a.name.toLowerCase()} kept!`); } });
-        if(g.mut && !kept[g.mut]){ kept[g.mut] = true; confetti(160, 3000); addXP(xpFor(20, sp, g.mut), `🧬 First ${MUTATIONS[g.mut].name.toLowerCase()} ${a.name.toLowerCase()} kept!`); }
+        mutList(g.mut).forEach(k => { if(!kept[k]){ kept[k] = true; confetti(160, 3000); addXP(xpFor(20, sp, k), `🧬 First ${MUTATIONS[k].name.toLowerCase()} ${a.name.toLowerCase()} kept!`); } });
         if(!S.kept[sp]){ S.kept[sp] = true; addXP(xpFor(20, sp), `💚 First ${a.plural}!`); }
         checkPerfect(sp, total, v, ind);
         checkRecord();
@@ -3296,7 +3411,7 @@ function catchQuestion(g){
         options:[{html:'🦴 Real, but extinct', correct:a.status === 'EX'}, {html:'✨ Mythical – from stories', correct:a.status === 'MY'}],
         explain:a.why}) : null,
     // --- the mutation this animal has ---
-    () => g.mut ? ({text:`This animal is ${MUTATIONS[g.mut].name.toLowerCase()}. What does that mean?`, options:opts3(MUT_MEANING[g.mut], Object.values(MUT_MEANING)), explain:MUTATIONS[g.mut].fact}) : null,
+    () => { const k = mutList(g.mut)[R(0, Math.max(0, mutList(g.mut).length - 1))]; return k ? ({text:`This animal is ${MUTATIONS[k].name.toLowerCase()}. What does that mean?`, options:opts3(MUT_MEANING[k], Object.values(MUT_MEANING)), explain:MUTATIONS[k].fact}) : null; },
   ];
   for(let t = 0; t < 30; t++){ const q = pick(Q)(); if(q) return q; }
   return Q[0]();
@@ -3398,7 +3513,7 @@ function checkPerfect(sp, n, v, ind=[]){
    ===================================================================== */
 // Count the special animals in a home, e.g. [['gold',1],['albino',2]]
 function traitCounts(p){
-  const c = {}; (p.ind || []).forEach(x => { [...gemList(x.g), ...finList(x.g), ...exList(x.g)].forEach(k => c[k] = (c[k]||0)+1); if(x.m) c[x.m] = (c[x.m]||0)+1; });
+  const c = {}; (p.ind || []).forEach(x => { [...gemList(x.g), ...finList(x.g), ...exList(x.g)].forEach(k => c[k] = (c[k]||0)+1); mutList(x.m).forEach(k => c[k] = (c[k]||0)+1); });
   return Object.entries(c);
 }
 function renderZoo(){
@@ -3478,14 +3593,24 @@ const speedLabel = sp => A[sp].speed < .7 ? '🐢 Slow' : A[sp].speed < 1.2 ? '�
 const groupLabel = sp => A[sp].social ? '👥 Lives in groups' : A[sp].solo ? '🧍 Likes to live alone' : '👪 Alone or in small groups';
 const inZoo = sp => S.pens.filter(p => p.sp === sp).reduce((t,p) => t + p.n, 0);
 
+/* 📖 SEPARATE INDEXES: one for the 🌍 Land, one for the ☁️ Sky and one for the 🌊 Sea.
+   indexArea = which one is showing. The 📍 Current location button jumps to the one you're exploring right now. */
+let indexArea = 'land';
+const AREA_TAB = {land:{icon:'🌍', name:'Land'}, sky:{icon:'☁️', name:'Sky'}, water:{icon:'🌊', name:'Sea'}};
+// The heading for one place in one area, e.g. "🌾 Savanna", "☁️ Savanna sky" or "🌊 Coral Reef"
+const areaHeading = (rk, area) => area === 'sky' ? `☁️ ${REGIONS[rk].name} sky` : area === 'water' ? `🌊 ${(WATER_LOOK[rk] || {}).name || REGIONS[rk].name + ' underwater'}` : `${REGIONS[rk].e} ${REGIONS[rk].name}`;
 function renderIndex(){
   // ⚡ SPEED: if the Index isn't on screen, don't rebuild its ~500 cards (this used to happen on every catch!).
   //    show('index') calls renderIndex() again when you open it, so it's always up to date.
   if($('#index').classList.contains('hide')) return;
   const count = o => Object.keys(o).length;
   const here = REGIONS[S.region], hereArea = AREA === 'sky' ? ' ☁️ Sky' : AREA === 'water' ? ` 🌊 ${(WATER_LOOK[S.region] || {}).name || 'Underwater'}` : '';
+  const tabCount = area => { const l = SPECIES.filter(s => areaIn(s) === area); return `${l.filter(s => S.netted[s]).length} / ${l.length}`; };
   $('#indexProg').innerHTML = `
-    <button class="pill locBtn" title="Jump to the animals of the place you're exploring">📍 Current location: ${here.e} ${here.name}${hereArea}</button>
+    <div class="areaTabs">
+      <button class="locBtn" title="Show the Index for the place you're exploring right now">📍 Current Location<small>${here.e} ${here.name}${hereArea}</small></button>
+      ${Object.entries(AREA_TAB).map(([k, o]) => `<button class="areaTab ${indexArea === k ? 'on' : ''}" data-area="${k}">${o.icon} ${o.name} index<small>${tabCount(k)} discovered</small></button>`).join('')}
+    </div>
     <span class="pill">📖 Discovered: ${count(S.netted)} / ${SPECIES.length}</span>
     ${indexFull() ? `<span class="pill summonPill">✨ Index complete! Tap any animal to spawn it</span>`
                   : `<span class="pill" title="Discover every animal to unlock spawning">🔒 Full Index unlocks ✨ spawning</span>`}
@@ -3497,8 +3622,9 @@ function renderIndex(){
     <span class="pill">💎 Gems seen: ${SPECIES.reduce((t,sp) => t + GEM_KEYS.filter(k => (S.mutSeen[sp]||{})[k]).length, 0)} / ${SPECIES.length * GEM_KEYS.length}</span>`;
   $('#indexBody').innerHTML = Object.entries(REGIONS).map(([rk, r]) => {
     const order = Object.keys(RARITY);
-    const list = SPECIES.filter(s => A[s].region === rk).sort((x,y) => order.indexOf(A[x].rarity) - order.indexOf(A[y].rarity));
-    return `<div class="rhead" id="rh-${rk}">${r.e} ${r.name} <small>${list.filter(s => S.netted[s]).length} / ${list.length} discovered</small>
+    const list = SPECIES.filter(s => A[s].region === rk && areaIn(s) === indexArea).sort((x,y) => order.indexOf(A[x].rarity) - order.indexOf(A[y].rarity));
+    if(!list.length) return '';                                  // e.g. the Savanna has no underwater world
+    return `<div class="rhead" id="rh-${rk}">${areaHeading(rk, indexArea)} <small>${list.filter(s => S.netted[s]).length} / ${list.length} discovered</small>
       <span class="zoneTag ${zoneDone(rk) ? 'done' : ''}">${zoneDone(rk) ? '🏆 +5% XP & luck earned!' : '🔒 Finish for +5% XP & luck'}</span></div>
       <div class="igrid">${list.map(sp => {
         const a = A[sp], seen = S.netted[sp];
@@ -3520,12 +3646,22 @@ function renderIndex(){
 $('#indexBody').addEventListener('click', e => { const b = e.target.closest('.icard'); if(b){ SFX.pop(); indexDetail(b.dataset.sp); } });
 // 📍 "Current location": jump to the part of the Index for the place (and sky / underwater world) you're in right now,
 //    and make those animals' cards glow for a few seconds so you can spot them.
+// ⬆️ Return to top: show the button only after scrolling down a bit, and scroll the Index box back to its start
+$('#index').addEventListener('scroll', () => $('#toTop').classList.toggle('show', $('#index').scrollTop > 400), {passive:true});
+$('#toTop').onclick = () => { SFX.pop(); $('#index').scrollTo({top:0, behavior: S.calm ? 'auto' : 'smooth'}); };
 $('#indexProg').addEventListener('click', e => {
+  const tab = e.target.closest('.areaTab');
+  if(tab){ SFX.pop(); indexArea = tab.dataset.area; renderIndex(); $('#index').scrollTop = 0; return; }   // the Index scrolls inside its own box
   if(!e.target.closest('.locBtn')) return;
-  SFX.pop();
-  const cards = [...document.querySelectorAll('#indexBody .icard')].filter(c => A[c.dataset.sp].region === S.region && areaIn(c.dataset.sp) === AREA);
-  const target = AREA === 'land' ? $('#rh-' + S.region) : cards[0];
-  if(target) target.scrollIntoView({behavior: S.calm ? 'auto' : 'smooth', block:'center'});   // centre it, so the sticky top bar never covers it
+  // 📍 switch to the index of the area you're in (land / sky / sea), then jump to your place and make its cards glow
+  SFX.pop(); indexArea = AREA; renderIndex();
+  const head = $('#rh-' + S.region);
+  const cards = [...document.querySelectorAll('#indexBody .icard')].filter(c => A[c.dataset.sp].region === S.region);
+  const box = $('#index');                                         // the Index scrolls inside its own box, so scroll THAT (not the whole page)
+  // Cards far away are only "sketched" until you scroll to them (content-visibility), so their size changes as they appear –
+  // jump, then nudge again a moment later so the heading ends up exactly at the top.
+  const jump = () => head && box.scrollBy({top: head.getBoundingClientRect().top - box.getBoundingClientRect().top - 12});
+  jump(); requestAnimationFrame(jump); setTimeout(jump, 120);
   cards.forEach(c => { c.classList.remove('hereNow'); void c.offsetWidth; c.classList.add('hereNow'); });   // restart the glow
   setTimeout(() => cards.forEach(c => c.classList.remove('hereNow')), 3200);
 });
@@ -3598,14 +3734,9 @@ function indexDetail(sp){
         <button class="qbtn szMinus" aria-label="Fewer">−</button><span class="szNum" id="szNum">🎲 Random</span><button class="qbtn szPlus" aria-label="More">+</button>
         <div class="szNote" id="szNote">Natural size: ${a.group[0] === a.group[1] ? a.group[0] : a.group[0] + '–' + a.group[1]}</div></div>
       <div class="pickBox">
-          <div class="pickRow" data-k="size"><b>📏 Size:</b>
-            <button class="chip on" data-v="random">🎲 Random</button><button class="chip" data-v="none">None</button>
-            ${SIZE_KEYS.map(k => `<button class="chip" data-v="${k}">${EXTRA[k].icon} ${EXTRA[k].name} ×${EXTRA[k].mult}</button>`).join('')}</div>
-          <div class="pickRow" data-k="aura"><b>🔥 Aura:</b>
-            <button class="chip on" data-v="random">🎲 Random</button><button class="chip" data-v="none">None</button>
-            ${AURA_KEYS.map(k => `<button class="chip" data-v="${k}">${EXTRA[k].icon} ${EXTRA[k].name} ×${EXTRA[k].mult}</button>`).join('')}</div>
+          ${exRowsHTML()}
       ${canPick() ? `
-          <div class="pickRow" data-k="mut"><b>🧬 Mutation:</b>
+          <div class="pickRow multi" data-k="mut"><b>🧬 Mutations <small>(they stack too – except impossible pairs like albino + melanistic)</small>:</b>
             <button class="chip on" data-v="random">🎲 Random</button><button class="chip" data-v="none">None</button>
             ${mutsFor(sp).map(k => `<button class="chip" data-v="${k}">${MUTATIONS[k].icon} ${MUTATIONS[k].name} ×${MUTATIONS[k].mult}</button>`).join('')}</div>
           <div class="pickRow multi" data-k="gem"><b>💎 Gems <small>(pick as many as you like – they stack!)</small>:</b>
@@ -3631,12 +3762,12 @@ function indexDetail(sp){
   m.querySelector('.close').onclick = hideModal;
   // 🧬 Mutation / 💎 gem picker: tap a chip to choose it (only one per row)
   // Picks: 'random' (roll as normal), 'none', or chosen keys. Mutation = pick ONE; gems & shine = pick SEVERAL (they stack).
-  const pick = {mut:'random', gem:['random'], fin:['random'], size:'random', aura:'random'};
-  const chosenEx = () => [pick.size, pick.aura].filter(v => EXTRA[v]);   // the size / aura you picked (if any)
+  const pick = {mut:['random'], gem:['random'], fin:['random'], ...exPickStart()};
+  const chosenEx = () => exFromPick(pick, []);   // the sizes / auras / hats… you picked (if any)
   const showTotal = () => {
     const el = m.querySelector('#pickTotal'); if(!el) return;
     const gems = pick.gem[0] === 'random' || pick.gem[0] === 'none' ? [] : pick.gem, fins = pick.fin[0] === 'random' || pick.fin[0] === 'none' ? [] : pick.fin;
-    const mut = pick.mut === 'random' || pick.mut === 'none' ? null : pick.mut, st = makeStack(gems, fins, chosenEx());
+    const mut = pick.mut[0] === 'random' || pick.mut[0] === 'none' ? null : makeMutStack(pick.mut), st = makeStack(gems, fins, chosenEx());
     el.innerHTML = (mut || st) ? `Your pick: <b>${traitWords(mut, st) || ''} ${a.name.toLowerCase()}</b> – ×${traitMult(mut, st).toLocaleString()} XP${finList(st).length || exList(st).length ? ` · ×${(finMult(st) * exMult(st)).toLocaleString(undefined, {maximumFractionDigits:2})} 🪙` : ''}` : '';
   };
   m.querySelectorAll('.pickRow').forEach(row => row.querySelectorAll('.chip').forEach(c => c.onclick = () => {
@@ -3644,7 +3775,7 @@ function indexDetail(sp){
     if(!row.classList.contains('multi') || v === 'random' || v === 'none') pick[k] = row.classList.contains('multi') ? [v] : v;   // one choice
     else {                                                         // toggle this gem/shine on or off (stacking!)
       let list = pick[k].filter(x => x !== 'random' && x !== 'none');
-      list = list.includes(v) ? list.filter(x => x !== v) : [...list, v];
+      list = list.includes(v) ? list.filter(x => x !== v) : [...list.filter(x => !(k === 'mut' && mutClash(v, x))), v];   // picking melanistic un-picks albino, etc.
       pick[k] = list.length ? list : ['random'];
     }
     const on = [].concat(pick[k]);
@@ -3655,14 +3786,13 @@ function indexDetail(sp){
   // Size & aura can always be picked once spawning is unlocked; mutation, gems & shine also need 🍀 luck level PICK_LUCK.
   const forceFrom = () => {
     const f = {}, lucky = canPick();
-    if(lucky && pick.mut !== 'random') f.mut = pick.mut === 'none' ? null : pick.mut;
+    if(lucky && pick.mut[0] !== 'random') f.mut = pick.mut[0] === 'none' ? null : makeMutStack(pick.mut);
     const gemPicked = lucky && !(pick.gem[0] === 'random' && pick.fin[0] === 'random');
-    if(!gemPicked && pick.size === 'random' && pick.aura === 'random') return f;   // everything random → roll normally
+    if(!gemPicked && EX_KINDS.every(({k}) => pick[k] === 'random')) return f;   // everything random → roll normally
     const rolled = rollGem(), rex = exList(rolled);
     const gems = !lucky || pick.gem[0] === 'random' ? gemList(rolled) : pick.gem[0] === 'none' ? [] : pick.gem;
     const fins = !lucky || pick.fin[0] === 'random' ? finList(rolled) : pick.fin[0] === 'none' ? [] : pick.fin;
-    const choose = (k, kind) => pick[k] === 'random' ? rex.filter(x => EXTRA[x].kind === kind) : pick[k] === 'none' ? [] : [pick[k]];
-    f.gem = makeStack(gems, fins, [...choose('size', 'size'), ...choose('aura', 'aura')]);
+    f.gem = makeStack(gems, fins, exFromPick(pick, rex));
     return f;
   };
   // 👥 Group size stepper: 0 = 🎲 random (natural size), otherwise 1–20 animals
@@ -4558,9 +4688,18 @@ function openCertificate(){
      reusable: true = can be used again and again; leave it out = works once per save
      cooldown: [min, max] = seconds to wait before a reusable code works again (a random time in between)
    ===================================================================== */
+/* 🔐 The code NAMES are not written anywhere in this file – each code is stored as a scrambled "fingerprint"
+   (codeKey = hash53 of the name). Typing a code makes its fingerprint and looks it up, so viewing the page source
+   or the GitHub repo doesn't give the codes away. The secret ADMIN code shows the full list (names are stored
+   locked with the admin code itself – see openAdminCodes below). Each reward message is locked with its code's name.
+   To add a code: ask Claude, or work out codeKey('yourcode') and add an entry here + to the locked name list. */
+const codeKey = s => hash53('zr-code·' + String(s).trim().toLowerCase(), 11);
+const gearUp = (k, n) => { const g = GEAR[k]; S[g.lvl] = Math.min(g.top - g.base, (S[g.lvl] || 0) + n); };   // free gear levels (never past the top)
+// Spawn n groups one after another; fx(rolled) returns how each group is forced (its gems / shine / size / aura)
+const spawnSome = (n, fx, gap = 250) => { show('explore'); for(let i = 0; i < n; i++) setTimeout(() => spawnGroup(undefined, fx(rollGem())), 150 + i * gap); };
 const CODES = {
-  class: {
-    reward: '📖 The WHOLE Index discovered + 🍀 Luck level 25',
+  'ueub26kglj': {
+    reward: 'ALHBhs2E8u/Gm2fKdkrnzJd2AOLWwXaX3oGhwlVmo7vO6NQD7JvWP7gxr634gZ7afn/ElQ==',
     use(){
       SPECIES.forEach(s => S.netted[s] = true);                         // every animal discovered (secrets too!)
       const need = 25 - (10 + 10 * (S.rebirths || 0));                   // make room above the normal luck cap if needed
@@ -4568,30 +4707,74 @@ const CODES = {
       S.luck = Math.max(luckLevel(), 25);                                // never LOWERS your luck if it's already higher
     },
   },
-  sky: {
-    reward: '🪶 WINGS! Now you can fly… somewhere. Where could it be?',
+  '5eqvmylqfx': {
+    reward: 't7EiHx4rMGiHutjhonxh8N4A2TWup68M0m5svyFN+gZJeFN/GiKaCl8iJYjQ2oSWRa92tpPgv28nU+4L',
     use(){ S.wings = true; },
   },
-  sea: {
-    reward: '🤿 A DIVING KIT! Now you can dive… somewhere. Where could it be?',
+  '142fvinc8ly': {
+    reward: 'CKQvcD5RICax9fs8WKf+SjvqbGjrjvG2obFzm9PmS5IcJB7ZYUpOYuovwpL6LJTCDXCbzfQ51EWiH1vQZ3jaHzOtsOc=',
     use(){ S.diveKit = true; },
   },
-  animals: {
+  '131xmokqhlr': {
     reusable: true,
     cooldown: [10, 20],                                                 // wait 10–20 seconds (random) between stampedes
-    reward: '📖 EVERY animal in the Index discovered + 🦓🦁🐘 a STAMPEDE! You choose how many animals are in each group, their 📏 size and their 🔥 aura.',
-    use(){
-      SPECIES.forEach(s => S.netted[s] = true);                         // every animal discovered (secrets too!)
-    },
+    reward: 'Jnw5wGGeSDLGMk0u3odFMMsKCeL8tlVv2TGpmpif8/x4urJgxECgYYUciWowPhj2yRgnb0kKz6vpcc8F4PfPpYeN+Ue2LpWBV7U5SI7FvDgMpu+j8mtEpw54dIYZOwFT1Hr2aJ1xrnpbNs4tHXAMXwYhc/8a8fJ+n/tsJ4h66sFx0rdOAQQR06JBnYXf2Je1BjmU5Z5TzPs=',
+    use(){ SPECIES.forEach(s => S.netted[s] = true); },
     after(){ openStampede(); },
   },
+  'q7nb0p995q': { reward: 'PDFvdhhTjAk3zhRHCy8sis2PE/AkweqdsGlKpBkF/wiUrQV0jNR7xJU72PIPpBvai69VtgLt1MSdrO4=', use(){ S.coins += 500; } },
+  '1miistkcqt8': { reward: '2zpA7edrOhpSYdzPMPwFQeMOay5k/8pfFdi3oQ4Tje3TA32V08Dl4nZKLm9WcQ==', use(){ S.coins += 5000; } },
+  '18iz2szizau': { reward: 'cKfeNzhQTsWDhRz/wyIQimmn7opu3+8NSsNKhOG9I5ZBTw==', use(){ S.coins += 25000; } },
+  'bz60i2wngp': { reward: 'n46FVz5h7rLtSUnPkfmxMzSy/S4PwZTFZ6Bfa2L3gzZtPd9QyZePyMQ1UI/Uu74U', use(){ S.coins += 1e6; } },
+  '23b185zn9n1': { reward: '4q9fTiYV/tTnCuJTiw==', use(){ S.xp += 2000; } },
+  '1fuix2mdivx': { reward: 'OFuCMz+bioXq5ML83T1UTKC4f7oHUif11yw=', use(){ S.xp += 20000; } },
+  'fbbbru4piv': { reusable: true, cooldown: [300, 600],
+    reward: 'v6yvmqf+aYXIeyNUzgiK3aPe03dnl6/1oe8Ij5OGz8kpwDtbpRmSUV7R1clkaOWyIkUdGET1Yrgji7m8qVmw427JA6BSkohTB/ymR67llZR3cDBPNKxnp3yjGN0+o+jjJp6pg9Fp',
+    use(){ luckyUntil = performance.now() + 60000; nextLucky = luckyUntil + R(240, 420) * 1000; } },
+  'ru5w949irg': { reward: 'Q5Q5MA8M31iJ8dC+sNA+sZSiPjHlbifKeV0bSjQZwo+48DDUD0f0kVidFukUEEeVCSbU22KDOb+TpxtkuaxERNGBDNDJ',
+    use(){ S.luckCapBonus = (S.luckCapBonus || 0) + 2; S.luck = Math.min(luckMax(), luckLevel() + 2); } },
+  '1a5o77k5jpz': { reward: 'rk+JgQ82lyjN0k1nzj8ElICVUjAC5cr09A+c6FxyoZbugA+H2s6FqAMG9nZ5k1hliUpr7YPhwADzJL4QO2f8gQ==', use(){ S.brainLuck = (S.brainLuck || 0) + 10; } },
+  '1euodine2w5': { reward: 'rngrqIN1oQzYQIn0ueAao+iniCxV+sRg6obGQabcM6QK+4ZLWZj/8jstgEbuyC5GzA==', use(){ gearUp('net', 3); } },
+  '1xkpbv52qpk': { reward: 'y/4Y1Qb+Ql0PzOTGxxZJgRS/CFP0eTsIqhHZ+v3AE36lYLG6dFWhmH8d//6n', use(){ gearUp('sky', 3); } },
+  '1l35czz1sq3': { reward: 'rEU9EcMAzz2Cm1SlER7VKGxD/J1nT1nK3lQ4CTeu3SErueRfRTO72WhoA0h+p9UiNRU=', use(){ gearUp('harpoon', 3); } },
+  '1ipqgtcep7i': { reusable: true, cooldown: [30, 60], reward: '9+2IbwRdfbZUwCszECmMg9RjAYcbn1T3O16cgY3n9O3UJ1UbYKEH+36yP6iJk7xXvh5gcS8H',
+    use(){}, after(){ spawnSome(5, r => ({gem: makeStack(gemList(r), finList(r), ['giant', ...exList(r).filter(k => EXTRA[k].kind !== 'size')])})); } },
+  'me1uxg29gy': { reusable: true, cooldown: [30, 60], reward: 'JxF/7q0+QsE9KyyhXf18uzY8ymX6Ubg/7KZkNOkAlB6MQv/gWeNk66NdEZrEC3ULTNG4TG9RCx+i9otbAXtCLLn1/006XBPlWj71',
+    use(){}, after(){ spawnSome(5, r => ({gem: makeStack(gemList(r), finList(r), ['tiny', ...exList(r).filter(k => EXTRA[k].kind !== 'size')])})); } },
+  '1lboh9zrvf2': { reusable: true, cooldown: [60, 120], reward: 'vw1JITEFDK4SvPnhEIivIXVFGSw2aMbUQkQscyRzVC9tq1O2cmqN0g==',
+    use(){}, after(){ spawnSome(5, r => ({gem: makeStack(gemList(r), finList(r), [...exList(r).filter(k => EXTRA[k].kind !== 'aura'), 'blazing'])})); } },
+  '1ofw0j8n2f5': { reusable: true, cooldown: [60, 120], reward: 'wtaFkwfntCdi4868IvqHF8B8rR0NQ2JzP59JWVRXC52Qn0MqlkdDCAc=',
+    use(){}, after(){ spawnSome(5, r => ({gem: makeStack(gemList(r), finList(r), [...exList(r).filter(k => EXTRA[k].kind !== 'aura'), 'frosty'])})); } },
+  'etinxu452u': { reward: '+cjyZX6b6udeHviD2BffH6BsMQLk9bRKAFA65sYTo5o6W298pMA=',
+    use(){}, after(){ spawnSome(4, r => ({gem: makeStack(gemList(r), finList(r), [...exList(r).filter(k => EXTRA[k].kind !== 'aura'), 'stormy'])})); } },
+  '217g406dczw': { reward: 'ThJqDNthk299vrHR68vQDZ1QR1n0I6MWCrlgJ97GWjB0i5jd//GFOw==',
+    use(){}, after(){ spawnSome(3, r => ({gem: makeStack(gemList(r), finList(r), [...exList(r).filter(k => EXTRA[k].kind !== 'aura'), 'cosmic'])})); } },
+  '1rpk1xmrd73': { reward: 'pZy4+EGHIsY3AcqGoLfY4sO0saSGokGHDaStlA0JsHO+z0s7sV8bba7tl74=',
+    use(){}, after(){ spawnSome(5, r => ({gem: makeStack(gemList(r), ['shiny', ...finList(r)], exList(r))})); } },
+  'ss3ux4arp3': { reward: 'wpSVgT1aQhyFCVqRfggia8rkixP2E+9sRRKC2g+1kEQWUfhXQO5MJocMjTbBY2e8Yg==',
+    use(){}, after(){ spawnSome(5, r => ({gem: makeStack(gemList(r), ['sparkling', ...finList(r)], exList(r))})); } },
+  '6s1i10by8z': { reward: '+PyoyuVbG1iREvzkBvJmGH6R+5fzvsNYjoQOVj35iqYRXE6KKEV9XDEh+DM=',
+    use(){}, after(){ spawnSome(3, r => ({gem: makeStack(['rainbow', ...gemList(r)], finList(r), exList(r))})); } },
+  '1w1sf5tag6h': { reward: '0b9nmSSd00FBqXsZVziLr4tqlskLnY4d6WnWnHdNEMady4IyZgGsqc65q/ytQxvL3l0WGeigxAJCbnMk8Hph+P3nSJo10YMjig7jDGvIr0TF+2P/',
+    use(){}, after(){ const here = SPECIES.filter(s => A[s].region === S.region && areaIn(s) === AREA && A[s].rarity === 'legendary');
+      const pool = here.length ? here : SPECIES.filter(s => A[s].region === S.region && areaIn(s) === AREA && ['epic','legendary'].includes(A[s].rarity));
+      show('explore'); for(let i = 0; i < 3; i++) setTimeout(() => spawnGroup(pool.length ? pool[R(0, pool.length - 1)] : undefined), 200 + i * 300); } },
+  '1jsy70iiw6e': { reward: 'NmGnimsFRg9iULhRwwcQuQJSsL7elKmEKISHTWqSc8leGLiWxuGF0ZqvdsVid402Ig4F2yGjekiwSLhq+Ij0qA==',
+    use(){}, after(){ const ok = SPECIES.filter(s => A[s].secret && hasGearFor(zoneIn(s, A[s].region)));
+      if(ok.length) summon(ok[R(0, ok.length - 1)]); } },
+  '1mmsx9mgg05': { reusable: true, cooldown: [60, 120], reward: '6Gg3jkY7nG9/sR5UQ1oE8WdpOabJn3lX03PJmxOUGV4gAsBLm49zx3k5eMY=',
+    use(){}, after(){ const sp = starOfDay(); if(hasGearFor(zoneIn(sp, A[sp].region))) summon(sp); else toast('🌟 Today\'s star lives somewhere you can\'t reach yet – the 🧰 Gear shop might help!'); } },
+  'z0qhalkhle': { reusable: true, cooldown: [5, 10], reward: '6ozma4feNL6VyJ3JcMHopba0qPt3NsPitSPzyMFMf23Qd/U/Pw==', use(){}, after(){ confetti(400, 5000); } },
+  '17otssm29t7': { reward: 'k+MO6OV+LnJfhgm8H8jWpmO18BIYnsoxHgUPuvb4EFMuOwj4B/8M1iqZuL57PtwOHAxhse3bC6BqV2VtFJFKF47/sQ==',
+    use(){ S.coins += 1000; luckyUntil = performance.now() + 60000; nextLucky = luckyUntil + R(240, 420) * 1000; }, after(){ confetti(400, 5000); } },
+  '1jf0khtehol': {admin:true},
 };
 /* 🦓 STAMPEDE SET-UP (from the ANIMALS code)
    You choose: how many animals in each group + their size + their aura.
    You DON'T choose which animals or their mutations/gems/shine – those stay random,
    because picking them is what a complete 📖 Index and 🍀 Luck are for. */
 function openStampede(){
-  const pick = {size:'random', aura:'random'};
+  const pick = exPickStart();
   let amount = 0;                                                   // 0 = 🎲 random (each group's natural size)
   const chips = (k, keys) => `<button class="chip on" data-v="random">🎲 Random</button><button class="chip" data-v="none">None</button>`
     + keys.map(x => `<button class="chip" data-v="${x}">${EXTRA[x].icon} ${EXTRA[x].name} ×${EXTRA[x].mult}</button>`).join('');
@@ -4601,8 +4784,7 @@ function openStampede(){
       <button class="qbtn stM" aria-label="Fewer">−</button><span class="szNum" id="stNum">🎲 Random</span><button class="qbtn stP" aria-label="More">+</button>
       <div class="szNote" id="stNote"></div></div>
     <div class="pickBox">
-      <div class="pickRow" data-k="size"><b>📏 Size:</b>${chips('size', SIZE_KEYS)}</div>
-      <div class="pickRow" data-k="aura"><b>🔥 Aura:</b>${chips('aura', AURA_KEYS)}</div>
+      ${exRowsHTML()}
       <div class="pickTotal" id="stTotal"></div>
     </div>
     <div class="row"><button class="big go">🦓 Start the stampede!</button></div>`);
@@ -4610,8 +4792,8 @@ function openStampede(){
     m.querySelector('#stNum').textContent = amount ? `${amount} animal${amount === 1 ? '' : 's'}` : '🎲 Random';
     const caps = ['net', 'sky', 'harpoon'].map(k => `${gearIcon(k)} ${gearCap(k)}`).join(' · ');
     m.querySelector('#stNote').innerHTML = `Your gear holds: ${caps}${amount > gearCap(toolFor(AREA)) ? ` – <b>⚠️ some will get away!</b> Upgrade in the 🧰 Gear shop.` : ''}`;
-    const mult = [pick.size, pick.aura].filter(v => EXTRA[v]).reduce((t,v) => t * EXTRA[v].mult, 1);
-    m.querySelector('#stTotal').innerHTML = mult > 1 ? `Every animal gets <b>×${mult} XP & 🪙</b> on top of everything else!` : '';
+    const mult = exFromPick(pick, []).reduce((t,v) => t * EXTRA[v].mult, 1);
+    m.querySelector('#stTotal').innerHTML = mult > 1 ? `Every animal gets <b>×${mult.toLocaleString()} XP & 🪙</b> on top of everything else!` : '';
   };
   m.querySelector('.stM').onclick = () => { amount = Math.max(0, amount - 1); SFX.pop(); showAll(); };
   m.querySelector('.stP').onclick = () => { amount = Math.min(SPAWN_MAX, amount + 1); SFX.pop(); showAll(); };
@@ -4623,9 +4805,7 @@ function openStampede(){
     hideModal(); show('explore');
     for(let i = 0; i < 10; i++) setTimeout(() => {
       const rolled = rollGem(), ex = exList(rolled);                // luck rolls the gems, shine AND (if left on Random) size & aura
-      const size = pick.size === 'random' ? ex.filter(k => EXTRA[k].kind === 'size') : pick.size === 'none' ? [] : [pick.size];
-      const aura = pick.aura === 'random' ? ex.filter(k => EXTRA[k].kind === 'aura') : pick.aura === 'none' ? [] : [pick.aura];
-      const f = {gem: makeStack(gemList(rolled), finList(rolled), [...size, ...aura])};
+      const f = {gem: makeStack(gemList(rolled), finList(rolled), exFromPick(pick, ex))};
       if(amount) f.n = amount;
       spawnGroup(undefined, f);
     }, 150 + i * 250);
@@ -4633,24 +4813,58 @@ function openStampede(){
   };
   showAll();
 }
-// Find a code no matter how it was typed OR how it was written in CODES above
-const findCode = typed => Object.keys(CODES).find(k => k.toLowerCase() === typed);
+// Find a code: turn what was typed into its fingerprint (capitals and spaces at the ends don't matter)
+const findCode = typed => CODES[codeKey(typed)] ? codeKey(typed) : null;
+// Older saves remembered codes by their NAME – swap those for fingerprints (and keep the name to show the player)
+function migrateCodes(){
+  for(const box of ['codesUsed', 'codeReadyAt', 'codeUses']){
+    const o = S[box]; if(!o) continue;
+    for(const k of Object.keys(o)) if(!CODES[k] && CODES[codeKey(k)]){ o[codeKey(k)] = box === 'codesUsed' ? k.toUpperCase() : o[k]; delete o[k]; }
+  }
+}
+// 🔑 ADMIN LIST: every code's name, what it gives and how it works. The names are locked (XOR-scrambled) with the admin code,
+//    so they can only be read by someone who typed it.
+const LOCKED_NAMES = '1Jjx3HDanyJwIEuoTffnQ9V2vvyDzyforKxIvxuCipcFjr1SoWzrG0m96+FcZYjSAHAKETf6XEqIq92LLMgwPDt4nTtx6N7cmE8LOhAms1dvhUgLqYDErOFhO8Tj0KajchLQAo6RAFRI0pCCCpjPciE+eoi8ayf7QkCrrzjF0LYG57lqgTpDi1eeigc/ahGDjDBeeUBLwhmcbvtGUd/Nf7G5cUFNT1TE+x1Fy23sF70ZYdD4n/cHzfxffMyJ0YkuAANMw6am7HCtTkHahASRuANeoIEKrh8uMWXqEk9NkFudhVrYxKhyf03Vg67KSTxCLScOxJVm8co2F5Rp2cEL1TDW4WmHVh+ktHOAQmxb8RkKZtgZfFWEP3p75PD6uBxsTy4s5MUbUd/+zjZ0e+3tKbSlr2oKV8Tm81nIn61Ugk9bVGM01NvA5ZCBrajtPEc+yF18BuCfmyPkAY9v5FiX8tVs2n4lcuooK5qdhWRlizmGuNg4bpfOsDmcA52DC4w/GCVP9Ic8PFzxYehjIQRHQ3CqbBY5HvVC8FroCRbtYgJomubwBwQKlsVcrUedigK1nWsfrpCutF8TbxTPKwH4E2+FSY7LYSD8jWUVQB5pHHt8HEOldAvmH+21Q9dCois+aAQY5Z6O1iipvoScjlhIRe4I+2hWirbZG6EF2GXu+JKJgO8YMf9kn5e6TUroCnLqPbN9EjZUmSp6mgqcrM32g9MjpKQ4GyLz7tMgndf8Q6sDCYrqrUw6x5YQ0Nnno/UCEk0c7uYgLCnxct1aZqC2c1XU3Ey2VpEoJ2ZBLor05GXJWGhI6hCvkR9dQXdunYFVA3xq9BWNVrTHkJtFWCeEUvI2i3K63LTNoTcyCP9+dI32IuKEkPSllquKvfFiQXlskyRaaHbKcu/S/4LBRNA=';
+// Unlock scrambled text: XOR it with a stream of numbers made from the secret (the same trick locks and unlocks it)
+function unlockText(b64, secret){
+  try{
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0)), ks = [];
+    for(let j = 0; ks.length < bytes.length; j++){ let n = parseInt(hash53('zr-admin·' + secret + '·' + j, 5), 36); for(let k = 0; k < 6; k++){ ks.push(n % 256); n = Math.floor(n / 256); } }
+    return new TextDecoder().decode(bytes.map((b, i) => b ^ ks[i]));
+  }catch(e){ return ''; }
+}
+const unlockNames = typed => { try{ return JSON.parse(unlockText(LOCKED_NAMES, typed)); }catch(e){ return {}; } };
+// Each code's reward message is ALSO locked – with the code's own name – so it can't be read without knowing the code
+const rewardOf = (k, name) => unlockText(CODES[k].reward, 'code·' + String(name).trim().toLowerCase());
+function openAdminCodes(typed){
+  const names = unlockNames(typed), keys = Object.keys(CODES).filter(k => !CODES[k].admin);
+  const used = S.codesUsed || {}, uses = S.codeUses || {};
+  const row = k => { const C = CODES[k];
+    const how = C.reusable ? `🔁 Reusable${C.cooldown ? ` · wait ${C.cooldown[0]}–${C.cooldown[1]} s` : ''}${uses[k] ? ` · used ${uses[k]}×` : ''}` : (used[k] ? '✅ Used (once per save)' : '1️⃣ Once per save');
+    return `<div class="adminRow"><b>${names[k] || '???'}</b><span>${names[k] ? rewardOf(k, names[k]) : ''}</span><small>${how}</small></div>`; };
+  const m = showModal(`<div class="bigEmoji">🔑</div><h2>Admin: all ${keys.length} codes</h2>
+    <div class="tips" style="text-align:center">🤫 Only you can see this list. Codes ignore capitals.</div>
+    <div class="adminList">${keys.map(row).join('')}</div>
+    <div class="row"><button class="big blue close">Close</button></div>`);
+  m.querySelector('.close').onclick = openCodes;
+}
 function openCodes(){
-  S.codesUsed = S.codesUsed || {};
-  const used = Object.keys(S.codesUsed);
+  S.codesUsed = S.codesUsed || {}; migrateCodes();
+  const used = Object.values(S.codesUsed).filter(v => typeof v === 'string');
   const m = showModal(`<div class="bigEmoji">🎁</div><h2>Codes</h2>
     <div>Got a secret code? Type it here!</div>
     <input class="acctIn" id="codeIn" type="text" placeholder="Type a code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30">
     <div class="acctMsg" id="codeMsg"></div>
     <div class="row"><button class="big redeem">🎁 Use code</button><button class="big blue close">Close</button></div>
-    ${used.length ? `<div class="tips" style="text-align:center">✅ Codes you've used: ${used.map(c => c.toUpperCase()).join(', ')}</div>` : ''}`);
+    ${used.length ? `<div class="tips" style="text-align:center">✅ Codes you've used: ${used.join(', ')}</div>` : ''}`);
   const inp = m.querySelector('#codeIn'), msg = (t, ok) => { const el = m.querySelector('#codeMsg'); el.textContent = t; el.className = 'acctMsg' + (ok ? ' ok' : ''); };
   setTimeout(() => inp.focus(), 50);
   const redeem = () => {
     const typed = inp.value.trim().toLowerCase();                      // ignore capitals and spaces at the ends
     if(!typed) return msg('⚠️ Type a code first!');
-    const key = findCode(typed), C = key && CODES[key], code = typed;
+    const key = findCode(typed), C = key && CODES[key], code = key;   // codes are remembered by fingerprint
     if(!C){ SFX.miss(); return msg('❌ That code doesn\'t work. Check the spelling!'); }
+    if(C.admin){ SFX.pop(); return openAdminCodes(typed); }
     if(!C.reusable && S.codesUsed[code]){ return msg('✅ You already used that code!', true); }
     // ⏳ Cooldown: S.codeReadyAt remembers WHEN each code works again (as a real clock time, so refreshing doesn't skip it)
     S.codeReadyAt = S.codeReadyAt || {};
@@ -4659,12 +4873,12 @@ function openCodes(){
     if(C.cooldown) S.codeReadyAt[code] = Date.now() + R(C.cooldown[0], C.cooldown[1]) * 1000;
     const wasFull = indexFull();
     if(C.reusable) S.codeUses = Object.assign(S.codeUses || {}, {[code]: ((S.codeUses || {})[code] || 0) + 1});   // just counting, for fun
-    else S.codesUsed[code] = true;
+    else S.codesUsed[code] = typed.toUpperCase();
     C.use(); save();
     SFX.level(); confetti(220, 3200); flash('rainbow');
     renderTop(); renderIndex(); renderLuck();
-    const d = showModal(`<div class="bigEmoji">🎉</div><h2>Code "${code.toUpperCase()}" worked!</h2>
-      <div class="fact">${C.reward}</div>
+    const d = showModal(`<div class="bigEmoji">🎉</div><h2>Code "${typed.toUpperCase()}" worked!</h2>
+      <div class="fact">${rewardOf(key, typed)}</div>
       ${!wasFull && indexFull() ? `<div class="clue">✨ You can now spawn ANY animal from the Index, and 🏆 every place's zone boost is on!</div>` : ''}
       ${C.reusable ? `<div class="tips" style="text-align:center">🔁 You can use this code again any time!</div>` : ''}
       <div class="row"><button class="big close">Yay! 🎉</button></div>`);
