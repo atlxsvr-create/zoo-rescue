@@ -107,6 +107,21 @@
   .zrvPlay{background:#48BB78;color:#fff;box-shadow:0 5px 0 #276749}.zrvPlay:active{transform:translateY(4px);box-shadow:0 1px 0 #276749}
   .zrvHere{color:#744210}
   @media (max-width:640px){.zrvList{grid-template-columns:1fr}.zrvNum{font-size:24px}.zrvPlay,.zrvHere{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}}
+  /* 🌗 day & night */
+  #nightSky{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 4s,background 4s;
+    background:radial-gradient(circle at 82% 14%,#FFF9DB 0 22px,rgba(255,249,219,.35) 24px,transparent 46px),
+      radial-gradient(1.5px 1.5px at 12% 18%,#fff 99%,transparent),radial-gradient(2px 2px at 30% 8%,#fff 99%,transparent),
+      radial-gradient(1.5px 1.5px at 47% 22%,#fff 99%,transparent),radial-gradient(2px 2px at 63% 10%,#fff 99%,transparent),
+      radial-gradient(1.5px 1.5px at 70% 28%,#fff 99%,transparent),radial-gradient(2px 2px at 92% 32%,#fff 99%,transparent),
+      radial-gradient(1.5px 1.5px at 22% 30%,#fff 99%,transparent),radial-gradient(2px 2px at 5% 6%,#fff 99%,transparent),
+      linear-gradient(rgba(12,20,58,.62),rgba(20,24,60,.5))}
+  #scene[data-phase=night] #nightSky{opacity:1}
+  #scene[data-phase=dusk] #nightSky,#scene[data-phase=dawn] #nightSky{opacity:1;background:linear-gradient(rgba(255,120,60,.28),rgba(120,60,140,.22))}
+  .sceneUI.tl{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .clockTag{font-size:20px;padding:6px 16px}
+  #scene[data-phase=night] .clockTag{background:#2A2F5A;color:#FFF9DB}
+  .icard{position:relative}.nightMark{position:absolute;left:10px;top:12px;font-style:normal;font-size:20px;line-height:1;background:#2A2F5A;border-radius:50%;padding:5px}
+  @media (max-width:640px){.clockTag{font-size:14px;padding:4px 10px}}
   /* missions */
   #missions{overflow:auto;padding:16px;background:repeating-linear-gradient(45deg,#2F855A 0 30px,#2C7A52 30px 60px)}
   #missionList{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
@@ -694,9 +709,10 @@
     <div id="regions"></div>
     <div id="scene">
       <div id="decor"></div>
+      <div id="nightSky"></div><!-- 🌙 darkens the background at night (animals stay bright on top) -->
       <div id="herds"></div>
       <div id="netLayer"></div>
-      <div class="sceneUI tl"><span class="tag" id="netsTxt">Nets:</span></div>
+      <div class="sceneUI tl"><span class="tag" id="netsTxt">Nets:</span><span class="tag clockTag" id="clockTxt"></span></div>
       <div class="sceneUI ml"><button class="areaBtn hide" id="areaBtn" aria-label="Go back to land"></button></div>
       <div class="sceneUI tr"><button class="tag foundBtn" id="foundTxt" title="See every animal that lives here"></button></div>
       <div class="sceneUI tc"><button class="tag starTag" id="starTxt" title="Go to where today's star lives"></button><div class="tag lucky hide" id="luckyTxt"></div></div>
@@ -742,7 +758,7 @@
       <b>💭 Moods</b>: 💤 ×1.5 · 🎵 ×2 · 💕 ×2.5 · 💡 ×3 · 🌟 ×5 &nbsp; <b>🌠 Trails</b>: Glitter ×2 · Bubble ×2 · Leaf ×2.5 · Flame ×3 · Rainbow ×5 · Comet ×8<br>
       An animal can have one of each, and they ALL stack with mutations, gems and shine. Choose them with the 🦓 ANIMALS code!<br>
       <b>🧠 Catch quiz:</b> answer one question after each catch – get it right and those animals earn <b>×2</b> forever!<br>
-      <b>🔁 Rebirth:</b> when your luck is maxed you can rebirth – you lose your 🪙 coins but keep everything else, and your luck cap goes up by 10!<br>
+      <b>🔁 Rebirth:</b> when your luck is maxed you can rebirth – you lose your 🪙 coins but keep everything else, your luck cap goes up by 10, and your zoo earns 1.5× more XP and coins (it stacks!)<br>
       <b>🍀 Luck upgrades</b> (top bar): spend 🪙 coins to make 🔮 Secret and 🟡 Legendary animals more likely (+0.3× each level, so ×4 at level 10 and ×7 at level 20) and 🟣 Epic animals too (+0.15× each level). Rebirth to go past level 10!<br>
       <b>🕸️ Net upgrades</b> (top bar): your net holds 4 animals at first. Upgrade it with 🪙 coins (up to 20) to catch the bigger groups you can spawn from a complete Index – a group too big for your net only gets partly caught!<br>
       <b>🎟️ Visitors:</b> happy animals, lots of different species and threatened animals bring visitors. Every visitor adds +0.1% to your 🪙 coins – real zoos use ticket money to help protect wild animals too.<br>
@@ -1709,6 +1725,22 @@ ISLAND_SECRETS.forEach(([key, region, name, plural, e, status, trees, water, spa
 const SPECIES = Object.keys(A);
 SPECIES.forEach(k => A[k].key = k);          // each animal knows its own key (used to find its picture)
 
+/* 🌙 NOCTURNAL animals – the ones that are mostly awake at NIGHT (owls, bats, hedgehogs, most cats, many frogs…).
+   At night they're much more likely to turn up; in the daytime they're usually asleep. */
+const NOCTURNAL = new Set(`leopard arableopard amurleopard clouded sundaclouded jaguar tiger sumtiger honeybadger batfox
+  redfrog glassfrog tomatofrog chinagator pygmyhippo hippo euotter beaver eubeaver kiwi kakapo aardwolf aardvark
+  groundpangolin sundapangolin spottedhyena stripedhyena brownhyena serval caracal blackfootcat sandcat galago puffadder
+  springhare capeporcupine zorilla eagleowl tawnyowl elfowl snowowl2 swiftfox kitfox bfferret ayeaye mouselemur kinkajou
+  ocelot margay armadillo slowloris tarsier slothbear binturong mousedeer hedgehog deserthedgehog badger usbadger redfox
+  ruppellfox fennec pinemarten lynx canadalynx bobcat boa treepython gaboon blackheadpython hellbender giantsalamander
+  japsalamander crestednewt commontoad natterjack usbullfrog sonorantoad electriceel wels eel crayfish eumink desman
+  fishingcat purplefrog platypus snowshoe chinchilla muskdeer bilby wombat nhnwombat tasdevil sugarglider nightparrot
+  hoppingmouse possum ghostbat freetailbat westernquoll woylie kangaroorat jerboa sidewinder mojaverattler rattlesnake
+  hornedviper ringtailcat coconutcrab crestedgecko leaftail tuatara flyingfox livingstonebat cuscus solenodon amamirabbit
+  coqui mountainchicken galfurseal bongo bairdtapir malaytapir lionfish greenmoray octopus gpoctopus paintedlobster
+  nurseshark whitetip zebrashark mandarinfish krill`.split(/\s+/));
+NOCTURNAL.forEach(k => { if(A[k]) A[k].night = true; });
+
 /* 🌡️ TEMPERATURE each animal is comfortable in. The slider goes 0–100, which means -30°C to +40°C.
    (Rough climates of where they live in the wild.) */
 const TEMPS = {
@@ -1918,8 +1950,13 @@ const baseXps = sp => RARITY[A[sp].rarity].xps;
 function penRate(p, coins = false){                                // coins = true: include ✨ Shiny / 💫 Sparkling
   const happy = happiness(p.sp, p.n, p, p.ind).h / 100;
   const sum = (p.ind || []).reduce((t, x) => t + indMult(x) * (coins ? finMult(x.g) : 1), 0);
-  return sum * baseXps(p.sp) * happy * zoneBoost() * zoneWorth(p.sp);   // 🌊 water ×2 · ☁️ sky ×1.5
+  return sum * baseXps(p.sp) * happy * zoneBoost() * zoneWorth(p.sp) * rebirthBoost();   // 🌊 water ×2 · ☁️ sky ×1.5 · 🔁 rebirths
 }
+// 🔁 REBIRTH BOOST: every rebirth makes your zoo earn 1.5× more XP AND coins – and it stacks!
+//    1 rebirth = ×1.5 · 2 = ×2.25 · 3 = ×3.38 · 5 = ×7.59 · 10 = ×57.7  (1.5 multiplied by itself once per rebirth)
+const REBIRTH_MULT = 1.5;
+const rebirthBoost = (n = S.rebirths || 0) => Math.pow(REBIRTH_MULT, n);
+const multTxt = m => `×${m < 10 ? +m.toFixed(2) : big(Math.round(m))}`;
 // 🏆 ZONE BOOST: discover EVERY animal in a place's index (secrets too) and your whole zoo
 //    earns +5% more XP and coins – forever. Finish all 6 places for +30%!
 const ZONE_BOOST = 0.05;
@@ -2646,7 +2683,7 @@ function renderTop(){
   $('#storeTxt').textContent = `${used()} / ${capacity()}`;
   $('#lvlTxt').textContent = `Lv ${S.level}`;
   $('#xpTxt').textContent = `${big(S.xp)} / ${big(xpNeed())} XP`;
-  $('#rateTxt').textContent = `⚡ ${fmtRate(totalRate())} XP/s` + (zonesDone().length ? ` · 🏆 ${pctTxt(zoneBoost())}` : '');
+  $('#rateTxt').textContent = `⚡ ${fmtRate(totalRate())} XP/s` + (zonesDone().length ? ` · 🏆 ${pctTxt(zoneBoost())}` : '') + (S.rebirths ? ` · 🔁 ${multTxt(rebirthBoost())}` : '');
   $('#coinTxt').innerHTML = `🪙 ${big(S.coins || 0)} <small>+${fmtRate(coinRate())}/s</small>`;
   $('#xpFill').style.width = Math.min(100, S.xp/xpNeed()*100) + '%';
   $('#soundBtn').textContent = S.sound ? '🔊' : '🔇';
@@ -2666,7 +2703,7 @@ function luckMult(tier, lvl = luckLevel()){
 // % chance that the next animal in a place is of a given rarity (at a given luck level)
 function tierChance(region, tier, lvl = luckLevel(), area = region === S.region ? AREA : 'land'){
   const here = SPECIES.filter(s => A[s].region === region && areaIn(s) === area);
-  const w = s => RARITY[A[s].rarity].weight * luckMult(A[s].rarity, lvl) * zoneLuck(A[s].rarity) * (s === starOfDay() ? 3 : 1);
+  const w = s => RARITY[A[s].rarity].weight * luckMult(A[s].rarity, lvl) * zoneLuck(A[s].rarity) * (s === starOfDay() ? 3 : 1) * timeMult(s);
   const total = here.reduce((t,s) => t + w(s), 0);
   return here.filter(s => A[s].rarity === tier).reduce((t,s) => t + w(s), 0) / total * 100;
 }
@@ -2692,7 +2729,7 @@ $('#luckBtn').onclick = () => {
   const now = legendaryChance(S.region, lvl), next = legendaryChance(S.region, lvl + 1);
   const m = showModal(`
     <div class="bigEmoji">🍀</div><h2>Luck upgrade – level ${lvl} / ${luckMax()}${max ? ' (MAX!)' : ''}</h2>
-    ${S.rebirths ? `<div class="rbadge big secretBadge" style="background:#7C3AED">🔁 Rebirths: ${S.rebirths}</div>` : ''}
+    ${S.rebirths ? `<div class="rbadge big secretBadge" style="background:#7C3AED">🔁 Rebirths: ${S.rebirths} · ${multTxt(rebirthBoost())} XP & 🪙</div>` : ''}
     <div class="luckBar">${Array.from({length:luckMax()}, (_,i) => `<i class="${i < lvl ? 'on' : ''}"></i>`).join('')}</div>
     <div class="fact">🔮 Secret <b>×${luckMult('secret').toFixed(1)}</b> &nbsp;·&nbsp; 🟡 Legendary <b>×${luckMult('legendary').toFixed(1)}</b> &nbsp;·&nbsp; 🟣 Epic <b>×${luckMult('epic').toFixed(2)}</b> as likely</div>
     ${S.brainLuck ? `<div class="fact">🧠 Brain luck: Secrets <b>${brainPct()}</b> more likely (${S.brainLuck} quiz answer${S.brainLuck > 1 ? 's' : ''} right)</div>` : ''}
@@ -2700,7 +2737,7 @@ $('#luckBtn').onclick = () => {
     <div class="clue">${r.e} In the <b>${r.name}</b>, the chance the next animal is…<br>
       🟡 <b>Legendary:</b> ${fmtPct(now)}${max ? '' : ` → <b>${fmtPct(next)}</b>`} &nbsp;·&nbsp;
       🔮 <b>Secret:</b> ${fmtPct(tierChance(S.region, 'secret', lvl))}${max ? '' : ` → <b>${fmtPct(tierChance(S.region, 'secret', lvl + 1))}</b>`}${max ? '' : '<br><small>(→ = after this upgrade)</small>'}</div>
-    ${max ? `<div class="clue rebirthBox">🏆 Your luck is maxed out!<br>🔁 <b>Rebirth</b> to raise your luck cap from <b>${luckMax()}</b> to <b>${luckMax() + 10}</b>.<br>
+    ${max ? `<div class="clue rebirthBox">🏆 Your luck is maxed out!<br>🔁 <b>Rebirth</b> to raise your luck cap from <b>${luckMax()}</b> to <b>${luckMax() + 10}</b>,<br>and make your zoo earn <b>1.5× more XP and coins</b> (${multTxt(rebirthBoost())} → <b>${multTxt(rebirthBoost(S.rebirths + 1))}</b>).<br>
        You'll lose all your 🪙 coins (${big(S.coins || 0)}) – but you KEEP everything else: animals, XP, level, luck, discoveries and missions.</div>` : `<div class="store">Cost: <b>🪙 ${big(cost)} coins</b> (you have 🪙 ${big(S.coins || 0)} – your animals earn 🪙 ${fmtRate(coinRate())} every second)</div>`}
     <div class="row">
       ${max ? '<button class="big rebirth">🔁 Rebirth</button>' : `<button class="big buy" ${can ? '' : 'disabled'}>🍀 Upgrade luck${can ? '' : '<span class="sub">your animals need to earn more 🪙 first</span>'}</button>`}
@@ -2733,13 +2770,13 @@ $('#luckBtn').onclick = () => {
 function confirmRebirth(){
   const m = showModal(`<div class="bigEmoji">🔁</div><h2>Are you sure you want to rebirth?</h2>
     <div class="fact">🪙 Your <b>${big(S.coins || 0)} coins</b> will go back to <b>0</b>.</div>
-    <div class="clue">✅ You keep your animals, XP, level, luck, discoveries and missions.<br>🍀 Your luck cap goes up to <b>${luckMax() + 10}</b>!</div>
+    <div class="clue">✅ You keep your animals, XP, level, luck, discoveries and missions.<br>🍀 Your luck cap goes up to <b>${luckMax() + 10}</b>!<br>⚡ Your zoo earns <b>1.5× more XP and 🪙 coins</b> (${multTxt(rebirthBoost())} → <b>${multTxt(rebirthBoost(S.rebirths + 1))}</b>)!</div>
     <div class="row"><button class="big rebirth yes">🔁 Yes, rebirth!</button><button class="big blue no">Not yet</button></div>`);
   m.querySelector('.no').onclick = hideModal;
   m.querySelector('.yes').onclick = () => {
     S.coins = 0; S.rebirths = (S.rebirths || 0) + 1; save();
     hideModal(); SFX.level(); setTimeout(SFX.legend, 400); confetti(260, 4000); flash('rainbow');
-    toast(`🔁 REBIRTH #${S.rebirths}! Your luck cap is now ${luckMax()} 🍀`, 'xp');
+    toast(`🔁 REBIRTH #${S.rebirths}! Luck cap ${luckMax()} 🍀 · your zoo now earns ${multTxt(rebirthBoost())} XP & coins ⚡`, 'xp');
     renderTop(); checkMissions();
   };
 }
@@ -2986,7 +3023,7 @@ function bubbleBurst(x, y, count = 14, big = false){
 // Pick a species: common ones turn up often, epic ones only now and then
 // % chance that the next animal to appear in a place is this species
 // How likely a species is to turn up (🌟 the Animal of the Day counts 3×)
-const weightOf = sp => RARITY[A[sp].rarity].weight * luckMult(A[sp].rarity) * zoneLuck(A[sp].rarity) * (sp === starOfDay() ? 3 : 1);
+const weightOf = sp => RARITY[A[sp].rarity].weight * luckMult(A[sp].rarity) * zoneLuck(A[sp].rarity) * (sp === starOfDay() ? 3 : 1) * timeMult(sp);   // 🌙 × time of day
 // Total spawn weight of a place. Remembered until the current bit of code finishes (setTimeout 0),
 // so drawing 500 Index cards adds up each place only once instead of 500 times.
 var _tot = null;                                                  // (var so save() can reset it safely)
@@ -3124,6 +3161,7 @@ function loop(t){
   if(!isPaused()){
     const W = scene.clientWidth, H = scene.clientHeight;
     luckyTick(t);
+    if(t - (loop.dn || 0) > 1000){ loop.dn = t; dayNightTick(); }   // 🌗 the game clock
 
     // Bring in a new group every few seconds if there's room
     // A new group arrives every 1–5 seconds (random each time) – no limit on how many can be on screen
@@ -3652,7 +3690,7 @@ function renderIndex(){
         const a = A[sp], seen = S.netted[sp];
         const RT = RARITY[a.rarity];
         return `<button class="icard ${seen ? '' : 'unknown'} ${indexFull() ? 'canSummon' : ''}" data-sp="${sp}" style="border-top:8px solid ${RT.color};--rc:${RT.color}">
-          <div class="ie"><span class="ieE">${pic(a)}</span>${sbadge(sp)}${seen ? '' : SPARK2}</div>
+          <div class="ie"><span class="ieE">${pic(a)}</span>${sbadge(sp)}${seen ? '' : SPARK2}</div>${a.night ? '<i class="nightMark" title="Nocturnal – comes out at night">🌙</i>' : ''}
           <div class="chance">🎲 ${fmtPct(spawnChance(sp))} chance</div>
           <div class="iname">${seen ? a.name : '???'}</div>
           <span class="rbadge" style="background:${RT.color}">${RT.icon} ${RT.name}</span>
@@ -3901,19 +3939,60 @@ function renderMissions(){
 /* ---------- 🌟 ANIMAL OF THE DAY ----------
    A different species every day is 3× more likely to appear, and netting it gives a daily bonus.
    (No punishment for missing a day – tomorrow just brings a new star.) */
-const dayNumber = () => Math.floor((Date.now() - new Date().getTimezoneOffset()*60000) / 86400000);   // changes at local midnight
+/* ---------- 🌗 GAME CLOCK: DAY & NIGHT ----------
+   One game day lasts 12 real minutes:  🌅 dawn 1 min → ☀️ day 5 min → 🌇 dusk 1 min → 🌙 night 5 min.
+   It runs from the real clock, so everyone in the class has the same time of day, even after closing the game.
+   🌙 Nocturnal animals are 4× more likely at night, but only 0.35× in the day (they're asleep!). */
+const GAME_DAY_MS = 12 * 60 * 1000;
+const gameClock = () => {
+  const t = Date.now() / GAME_DAY_MS, day = Math.floor(t), f = t - day;   // f = how far through the game day (0 → 1)
+  const hour = (f * 24 + 5) % 24;                                          // the game day starts at 5 am (dawn)
+  const phase = hour >= 5 && hour < 7 ? 'dawn' : hour >= 7 && hour < 17 ? 'day' : hour >= 17 && hour < 19 ? 'dusk' : 'night';
+  const nightHalf = hour >= 19 || hour < 5;                                // 7 pm → 5 am belongs to "tonight"
+  return { day, hour, phase, nightHalf, period: day * 2 + (nightHalf ? 1 : 0), msLeft: (1 - f) * GAME_DAY_MS };
+};
+const PHASE_MULT = { night: [4, .75], dusk: [1.5, 1], dawn: [1.5, 1], day: [.35, 1] };   // [nocturnal, everyone else]
+const timeMult = sp => PHASE_MULT[gameClock().phase][A[sp].night ? 0 : 1];
+const PHASE_LOOK = { dawn: '🌅 Dawn', day: '☀️ Day', dusk: '🌇 Dusk', night: '🌙 Night' };
+const clockTime = h => { const hh = Math.floor(h), mm = Math.floor((h - hh) * 6) * 10; return `${(hh + 11) % 12 + 1}:${String(mm).padStart(2,'0')} ${hh < 12 ? 'am' : 'pm'}`; };
+
+// The star changes every game DAY and every game NIGHT (dayNumber is kept as the name so older code still works)
+const dayNumber = () => gameClock().period;
 const REAL_SPECIES = () => SPECIES.filter(s => !A[s].secret);
-// Today's star animal. We remember the answer for the day, because working it out means listing all ~500 animals –
+// The star animal. We remember the answer, because working it out means listing all ~600 animals –
 // and the Index asks "is this the star?" tens of thousands of times (that made it take over a second to open!)
+// ☀️ In the day the star is a daytime animal; 🌙 at night it's a nocturnal one.
 let _star = {day:-1, sp:null};
 const starOfDay = () => {
-  const d = dayNumber();
-  if(_star.day !== d){ const R = REAL_SPECIES(); _star = {day:d, sp:R[(d * 37) % R.length]}; }   // 37 shares no factor with the number of animals, so every one gets a turn
+  const c = gameClock();
+  if(_star.day !== c.period){
+    const R = REAL_SPECIES().filter(s => !!A[s].night === c.nightHalf);
+    _star = {day:c.period, sp:R[(c.day * 37) % R.length]};             // 37 shares no factor with either list's length, so every animal gets a turn
+  }
   return _star.sp;
 };
 function renderStar(){
   const sp = starOfDay(), a = A[sp], r = REGIONS[a.region], known = S.netted[sp];
-  $('#starTxt').innerHTML = `🌟 Today's star: ${known ? `${pic(a)} ${a.name}` : `<span class="silh">${pic(a)}</span> ???`} in ${r.e} ${r.name} – 3× more likely!${S.starGot === dayNumber() ? ' ✅' : ''}`;
+  const label = gameClock().nightHalf ? '🌙 Tonight\'s star' : '🌟 Today\'s star';
+  $('#starTxt').innerHTML = `${label}: ${known ? `${pic(a)} ${a.name}` : `<span class="silh">${pic(a)}</span> ???`} in ${r.e} ${r.name} – 3× more likely!${S.starGot === dayNumber() ? ' ✅' : ''}`;
+}
+// Runs about once a second: moves the clock, darkens the sky, and swaps the star when day turns to night
+let _phase = null, _period = null;
+function dayNightTick(){
+  const c = gameClock();
+  $('#scene').dataset.phase = c.phase;
+  // What comes next, and when? (1 game hour = 30 real seconds)
+  const [nextName, nextHour] = { night:['Dawn', 5], dawn:['Day', 7], day:['Dusk', 17], dusk:['Night', 19] }[c.phase];
+  const minsLeft = Math.max(1, Math.ceil(((nextHour - c.hour + 24) % 24) / 2));
+  $('#clockTxt').textContent = `${PHASE_LOOK[c.phase]} · ${clockTime(c.hour)}`;
+  $('#clockTxt').title = `${nextName} in about ${minsLeft} min. One game day = 12 real minutes. 🌙 Nocturnal animals come out at night!`;
+  if(_phase !== null && _phase !== c.phase){
+    if(c.phase === 'night') hint('🌙 Night has fallen! Nocturnal animals are waking up…', 4000);
+    else if(c.phase === 'dawn') hint('🌅 The sun is rising – the night animals are going to sleep.', 4000);
+    if(!$('#index').classList.contains('hide')) renderIndex();             // spawn chances just changed
+  }
+  if(_period !== null && _period !== c.period) renderStar();               // a new star for the new day or night
+  _phase = c.phase; _period = c.period;
 }
 
 /* ---------- 🍀 LUCKY MINUTE ----------
@@ -4968,6 +5047,8 @@ const VERSIONS = [
   {v:'1.0.42', d:'14 Dec 2026', n:'📖 Separate Index for each area'},
   {v:'1.0.43', d:'14 Dec 2026', n:'⬆️ Return-to-top button in the Index'},
   {v:'1.0.44', d:'15 Dec 2026', n:'🪙 Coin fix and 🕰️ Versions tab'},
+  {v:'1.0.45', d:'16 Dec 2026', n:'🌗 Day and night: nocturnal animals come out at night, and a new star every day and night'},
+  {v:'1.0.46', d:'16 Dec 2026', n:'🔁 Every rebirth makes your zoo earn 1.5× more XP and coins'},
 ];
 /*VERSIONS-END*/
 const GAME_VERSION = VERSIONS[VERSIONS.length - 1].v;          // this file is always the newest
@@ -5074,7 +5155,7 @@ setInterval(() => {
   if(!$('#missions').classList.contains('hide')) renderMissions();
 }, 1000);
 buildRegions(); drawScene(); renderTop(); renderZoo();
-setNetUI(true); renderIndex(); renderRank(); renderStar();
+setNetUI(true); renderIndex(); renderRank(); renderStar(); dayNightTick();
 requestAnimationFrame(() => { sizeScene(); requestAnimationFrame(loop); });
 if(!S.pens.length) welcome();
 if(TAMPERED) setTimeout(tamperNote, 600);
